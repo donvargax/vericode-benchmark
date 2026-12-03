@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "legal": [
+    {
+      "path": "legal/c1.jsonl",
+      "kind": "fixture",
+      "fixture": "C1"
+    },
+    {
+      "path": "legal/c2.jsonl",
+      "kind": "fixture",
+      "fixture": "C2"
+    },
+    {
+      "path": "legal/c3.jsonl",
+      "kind": "fixture",
+      "fixture": "C3"
+    },
+    {
+      "path": "legal/t1.jsonl",
+      "kind": "fixture",
+      "fixture": "T1"
+    },
+    {
+      "path": "legal/t2.jsonl",
+      "kind": "fixture",
+      "fixture": "T2"
+    },
+    {
+      "path": "legal/t3.jsonl",
+      "kind": "fixture",
+      "fixture": "T3"
+    },
+    {
+      "path": "legal/t4.jsonl",
+      "kind": "fixture",
+      "fixture": "T4"
+    },
+    {
+      "path": "legal/t5.jsonl",
+      "kind": "fixture",
+      "fixture": "T5"
+    },
+    {
+      "path": "legal/c1-prefix-outstanding.jsonl",
+      "kind": "prefix",
+      "fixture": "C1"
+    }
+  ],
+  "illegal": [
+    {
+      "path": "illegal/conflicting-decision.jsonl",
+      "property": "agreement",
+      "rule": "at most one decide per txn",
+      "source": "legal/c2.jsonl"
+    },
+    {
+      "path": "illegal/abort-after-commit.jsonl",
+      "property": "agreement",
+      "rule": "abort event after a commit decision",
+      "source": "legal/c2.jsonl"
+    },
+    {
+      "path": "illegal/apply-without-commit.jsonl",
+      "property": "durability",
+      "rule": "apply requires an earlier commit decision",
+      "source": "legal/c2.jsonl"
+    },
+    {
+      "path": "illegal/apply-without-prepare.jsonl",
+      "property": "durability",
+      "rule": "apply requires an earlier prepared record at the cell",
+      "source": "constructed"
+    },
+    {
+      "path": "illegal/read-ok-barrier.jsonl",
+      "property": "visibility",
+      "rule": "read_ok must not cross an unresolved prepared record below its read timestamp",
+      "source": "legal/t3.jsonl"
+    },
+    {
+      "path": "illegal/stale-epoch-apply.jsonl",
+      "property": "fencing",
+      "rule": "durable mutation must carry the current durable epoch",
+      "source": "legal/t4.jsonl"
+    },
+    {
+      "path": "illegal/duplicate-apply.jsonl",
+      "property": "idempotence",
+      "rule": "at most one apply per (txn, cell)",
+      "source": "legal/c2.jsonl"
+    },
+    {
+      "path": "illegal/recover-epoch-skip.jsonl",
+      "property": "epoch",
+      "rule": "recover increments the durable epoch by exactly one",
+      "source": "legal/t4.jsonl"
+    },
+    {
+      "path": "illegal/release-without-slot.jsonl",
+      "property": "slot",
+      "rule": "release requires the owner to hold a slot",
+      "source": "legal/c2.jsonl"
+    },
+    {
+      "path": "illegal/park-while-holding.jsonl",
+      "property": "slot",
+      "rule": "park requires the transaction not to hold a slot",
+      "source": "legal/c3.jsonl"
+    }
+  ],
+  "malformed": [
+    {
+      "path": "malformed/seq-gap.jsonl",
+      "rule": "seq contiguous from 1"
+    },
+    {
+      "path": "malformed/seq-start.jsonl",
+      "rule": "first seq is 1"
+    },
+    {
+      "path": "malformed/unknown-field.jsonl",
+      "rule": "no unknown or extra fields"
+    },
+    {
+      "path": "malformed/wrong-type.jsonl",
+      "rule": "field types match the closed vocabulary"
+    },
+    {
+      "path": "malformed/trailing-content.jsonl",
+      "rule": "no trailing content after the JSON value"
+    },
+    {
+      "path": "malformed/non-object.jsonl",
+      "rule": "a trace line is a JSON object"
+    }
+  ]
+}

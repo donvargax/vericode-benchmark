@@ -1,0 +1,4 @@
+{"seq":1,"epoch":0,"action":"begin","txn":"T","ts":1}
+{"seq":2,"epoch":0,"action":"acquire","owner":"T","ok":true}
+{"seq":3,"epoch":0,"action":"decide","txn":"T","decision":"commit","cts":5}
+{"seq":4,"epoch":0,"action":"apply","txn":"T","cell":"c0"}

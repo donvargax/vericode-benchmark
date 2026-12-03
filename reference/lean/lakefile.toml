@@ -1,0 +1,9 @@
+name = "tessera"
+defaultTargets = ["Tessera", "tessera-check"]
+
+[[lean_lib]]
+name = "Tessera"
+
+[[lean_exe]]
+name = "tessera-check"
+root = "Main"
