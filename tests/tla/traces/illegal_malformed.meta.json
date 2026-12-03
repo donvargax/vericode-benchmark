@@ -1,0 +1,38 @@
+{
+  "base": "legal_c2",
+  "budget": 2000,
+  "complete": true,
+  "decided_at": {
+    "R": 0,
+    "T1": 7,
+    "T2": 17
+  },
+  "mutation": {
+    "index": 2,
+    "kind": "change-seq",
+    "to": 3
+  },
+  "read_ts": {},
+  "requested_at": {
+    "R": 0,
+    "T1": 0,
+    "T2": 0
+  },
+  "trace": "illegal_malformed",
+  "values": {},
+  "window": 8,
+  "writesets": {
+    "13": {
+      "k1": "b"
+    },
+    "14": {
+      "k1": "b"
+    },
+    "3": {
+      "k0": "a"
+    },
+    "4": {
+      "k0": "a"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "base": "legal_t3",
+  "budget": 2000,
+  "complete": true,
+  "decided_at": {"R": 0, "T": 13},
+  "mutation": {
+    "kind": "remove-vote",
+    "index": 13,
+    "from": {"action": "vote", "txn": "T", "cell": "c0", "yes": true}
+  },
+  "read_ts": {},
+  "requested_at": {"R": 0, "T": 0},
+  "trace": "illegal_no_vote_commit",
+  "values": {},
+  "window": 8,
+  "writesets": {"5": {"k": "new"}}
+}

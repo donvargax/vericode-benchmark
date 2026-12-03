@@ -1,0 +1,37 @@
+{
+  "base": "legal_t5_zombie",
+  "budget": 2000,
+  "complete": true,
+  "decided_at": {
+    "T": 5,
+    "zombie-pump": 0
+  },
+  "mutation": {
+    "event": {
+      "action": "read_ok",
+      "cell": "c0",
+      "epoch": 1,
+      "key": "k",
+      "seq": 10,
+      "txn": "T",
+      "value": "new"
+    },
+    "index": 10,
+    "kind": "insert"
+  },
+  "read_ts": {
+    "11": 10
+  },
+  "requested_at": {
+    "T": 0,
+    "zombie-pump": 0
+  },
+  "trace": "illegal_t5_read_past",
+  "values": {},
+  "window": 8,
+  "writesets": {
+    "3": {
+      "k": "new"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "budget": 2000,
+  "complete": true,
+  "decided_at": {
+    "R": 0,
+    "T": 14
+  },
+  "fixture": "T3",
+  "read_ts": {},
+  "requested_at": {
+    "R": 0,
+    "T": 0
+  },
+  "trace": "legal_t3",
+  "values": {},
+  "window": 8,
+  "writesets": {
+    "5": {
+      "k": "new"
+    }
+  }
+}
