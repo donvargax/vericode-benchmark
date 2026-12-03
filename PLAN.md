@@ -276,7 +276,7 @@ bundle/                     frozen task bundle; the only thing an arm sees
   tests/public/             8 public tests, one per property
   impl.py                   stub with method signatures
   lean/                     pinned toolchain note; empty project skeleton
-  tla/                      tla2tools.jar; empty spec skeleton
+  tla/                      pinned toolchain note; empty spec skeleton
 
 reference/                  not mounted into an arm
   impl.py                   correct Python reference
