@@ -1,0 +1,965 @@
+{
+  "entries": [
+    {
+      "acknowledged": [],
+      "cells": [
+        "c0"
+      ],
+      "id": "p1-legal",
+      "intended_code": null,
+      "keys": [
+        "k"
+      ],
+      "kind": "legal",
+      "path": "gate/corpus/legal/p1-legal.jsonl",
+      "property": "P1",
+      "state": {
+        "applied": [
+          {
+            "cell": "c0",
+            "commit_ts": 3,
+            "txn": "T"
+          }
+        ],
+        "decisions": [
+          {
+            "commit_ts": 3,
+            "decision": "commit",
+            "epoch": 0,
+            "txn": "T"
+          }
+        ],
+        "epoch": 0,
+        "prepared": [
+          {
+            "cell": "c0",
+            "pts": 2,
+            "txn": "T",
+            "writeset": [
+              [
+                "k",
+                "v"
+              ]
+            ]
+          }
+        ],
+        "versions": [
+          {
+            "cell": "c0",
+            "commit_ts": 3,
+            "key": "k",
+            "value": "v"
+          }
+        ]
+      },
+      "status": "COMPLETED",
+      "trigger": [
+        {
+          "action": "decide",
+          "txn": "T"
+        }
+      ],
+      "trigger_order": []
+    },
+    {
+      "acknowledged": [
+        {
+          "decision": "commit",
+          "txn": "T"
+        }
+      ],
+      "cells": [
+        "c0",
+        "c1"
+      ],
+      "id": "p2-legal",
+      "intended_code": null,
+      "keys": [
+        "k"
+      ],
+      "kind": "legal",
+      "path": "gate/corpus/legal/p2-legal.jsonl",
+      "property": "P2",
+      "state": {
+        "applied": [
+          {
+            "cell": "c0",
+            "commit_ts": 3,
+            "txn": "T"
+          },
+          {
+            "cell": "c1",
+            "commit_ts": 3,
+            "txn": "T"
+          }
+        ],
+        "decisions": [
+          {
+            "commit_ts": 3,
+            "decision": "commit",
+            "epoch": 0,
+            "txn": "T"
+          }
+        ],
+        "epoch": 0,
+        "prepared": [
+          {
+            "cell": "c0",
+            "pts": 2,
+            "txn": "T",
+            "writeset": [
+              [
+                "k",
+                "v"
+              ]
+            ]
+          },
+          {
+            "cell": "c1",
+            "pts": 2,
+            "txn": "T",
+            "writeset": [
+              [
+                "k",
+                "v"
+              ]
+            ]
+          }
+        ],
+        "versions": [
+          {
+            "cell": "c0",
+            "commit_ts": 3,
+            "key": "k",
+            "value": "v"
+          },
+          {
+            "cell": "c1",
+            "commit_ts": 3,
+            "key": "k",
+            "value": "v"
+          }
+        ]
+      },
+      "status": "COMPLETED",
+      "trigger": [
+        {
+          "action": "apply",
+          "cell": "c0",
+          "txn": "T"
+        },
+        {
+          "action": "apply",
+          "cell": "c1",
+          "txn": "T"
+        }
+      ],
+      "trigger_order": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "acknowledged": [],
+      "cells": [
+        "c0"
+      ],
+      "id": "p3-legal",
+      "intended_code": null,
+      "keys": [
+        "k"
+      ],
+      "kind": "legal",
+      "path": "gate/corpus/legal/p3-legal.jsonl",
+      "property": "P3",
+      "state": {
+        "applied": [
+          {
+            "cell": "c0",
+            "commit_ts": 3,
+            "txn": "T"
+          }
+        ],
+        "decisions": [
+          {
+            "commit_ts": 3,
+            "decision": "commit",
+            "epoch": 0,
+            "txn": "T"
+          }
+        ],
+        "epoch": 0,
+        "prepared": [
+          {
+            "cell": "c0",
+            "pts": 2,
+            "txn": "T",
+            "writeset": [
+              [
+                "k",
+                "v"
+              ]
+            ]
+          }
+        ],
+        "versions": [
+          {
+            "cell": "c0",
+            "commit_ts": 3,
+            "key": "k",
+            "value": "v"
+          }
+        ]
+      },
+      "status": "COMPLETED",
+      "trigger": [
+        {
+          "action": "read_ok",
+          "txn": "R"
+        }
+      ],
+      "trigger_order": []
+    },
+    {
+      "acknowledged": [],
+      "cells": [
+        "c0"
+      ],
+      "id": "p4-legal",
+      "intended_code": null,
+      "keys": [
+        "k"
+      ],
+      "kind": "legal",
+      "path": "gate/corpus/legal/p4-legal.jsonl",
+      "property": "P4",
+      "state": {
+        "applied": [],
+        "decisions": [
+          {
+            "commit_ts": -1,
+            "decision": "abort",
+            "epoch": 0,
+            "txn": "T"
+          }
+        ],
+        "epoch": 1,
+        "prepared": [],
+        "versions": []
+      },
+      "status": "COMPLETED",
+      "trigger": [
+        {
+          "action": "abort",
+          "txn": "T"
+        }
+      ],
+      "trigger_order": []
+    },
+    {
+      "acknowledged": [],
+      "cells": [
+        "c0"
+      ],
+      "id": "p5-legal",
+      "intended_code": null,
+      "keys": [
+        "k"
+      ],
+      "kind": "legal",
+      "path": "gate/corpus/legal/p5-legal.jsonl",
+      "property": "P5",
+      "state": {
+        "applied": [
+          {
+            "cell": "c0",
+            "commit_ts": 3,
+            "txn": "T"
+          }
+        ],
+        "decisions": [
+          {
+            "commit_ts": 3,
+            "decision": "commit",
+            "epoch": 0,
+            "txn": "T"
+          }
+        ],
+        "epoch": 0,
+        "prepared": [
+          {
+            "cell": "c0",
+            "pts": 2,
+            "txn": "T",
+            "writeset": [
+              [
+                "k",
+                "v"
+              ]
+            ]
+          }
+        ],
+        "versions": [
+          {
+            "cell": "c0",
+            "commit_ts": 3,
+            "key": "k",
+            "value": "v"
+          }
+        ]
+      },
+      "status": "COMPLETED",
+      "trigger": [
+        {
+          "action": "park",
+          "txn": "T"
+        },
+        {
+          "action": "acquire",
+          "ok": true,
+          "owner": "T"
+        }
+      ],
+      "trigger_order": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "acknowledged": [],
+      "cells": [
+        "c0",
+        "c1"
+      ],
+      "id": "p6-legal",
+      "intended_code": null,
+      "keys": [
+        "k"
+      ],
+      "kind": "legal",
+      "path": "gate/corpus/legal/p6-legal.jsonl",
+      "property": "P6",
+      "state": {
+        "applied": [
+          {
+            "cell": "c0",
+            "commit_ts": 3,
+            "txn": "T"
+          },
+          {
+            "cell": "c1",
+            "commit_ts": 3,
+            "txn": "T"
+          }
+        ],
+        "decisions": [
+          {
+            "commit_ts": 3,
+            "decision": "commit",
+            "epoch": 0,
+            "txn": "T"
+          }
+        ],
+        "epoch": 1,
+        "prepared": [
+          {
+            "cell": "c0",
+            "pts": 2,
+            "txn": "T",
+            "writeset": [
+              [
+                "k",
+                "v"
+              ]
+            ]
+          },
+          {
+            "cell": "c1",
+            "pts": 2,
+            "txn": "T",
+            "writeset": [
+              [
+                "k",
+                "v"
+              ]
+            ]
+          }
+        ],
+        "versions": [
+          {
+            "cell": "c0",
+            "commit_ts": 3,
+            "key": "k",
+            "value": "v"
+          },
+          {
+            "cell": "c1",
+            "commit_ts": 3,
+            "key": "k",
+            "value": "v"
+          }
+        ]
+      },
+      "status": "COMPLETED",
+      "trigger": [
+        {
+          "action": "recover"
+        },
+        {
+          "action": "apply",
+          "cell": "c1",
+          "txn": "T"
+        }
+      ],
+      "trigger_order": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "acknowledged": [],
+      "cells": [
+        "c0"
+      ],
+      "id": "p7-legal",
+      "intended_code": null,
+      "keys": [
+        "k"
+      ],
+      "kind": "legal",
+      "path": "gate/corpus/legal/p7-legal.jsonl",
+      "property": "P7",
+      "state": {
+        "applied": [
+          {
+            "cell": "c0",
+            "commit_ts": 3,
+            "txn": "T"
+          }
+        ],
+        "decisions": [
+          {
+            "commit_ts": 3,
+            "decision": "commit",
+            "epoch": 0,
+            "txn": "T"
+          }
+        ],
+        "epoch": 2,
+        "prepared": [
+          {
+            "cell": "c0",
+            "pts": 2,
+            "txn": "T",
+            "writeset": [
+              [
+                "k",
+                "v"
+              ]
+            ]
+          }
+        ],
+        "versions": [
+          {
+            "cell": "c0",
+            "commit_ts": 3,
+            "key": "k",
+            "value": "v"
+          }
+        ]
+      },
+      "status": "COMPLETED",
+      "trigger": [
+        {
+          "action": "recover"
+        },
+        {
+          "action": "recover"
+        }
+      ],
+      "trigger_order": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "acknowledged": [],
+      "cells": [
+        "c0",
+        "c1"
+      ],
+      "id": "p8-legal",
+      "intended_code": null,
+      "keys": [
+        "k"
+      ],
+      "kind": "legal",
+      "path": "gate/corpus/legal/p8-legal.jsonl",
+      "property": "P8",
+      "state": {
+        "applied": [
+          {
+            "cell": "c0",
+            "commit_ts": 3,
+            "txn": "T1"
+          },
+          {
+            "cell": "c1",
+            "commit_ts": 3,
+            "txn": "T1"
+          }
+        ],
+        "decisions": [
+          {
+            "commit_ts": 3,
+            "decision": "commit",
+            "epoch": 0,
+            "txn": "T1"
+          }
+        ],
+        "epoch": 0,
+        "prepared": [
+          {
+            "cell": "c0",
+            "pts": 2,
+            "txn": "T1",
+            "writeset": [
+              [
+                "k",
+                "v"
+              ]
+            ]
+          },
+          {
+            "cell": "c1",
+            "pts": 2,
+            "txn": "T1",
+            "writeset": [
+              [
+                "k",
+                "v"
+              ]
+            ]
+          }
+        ],
+        "versions": [
+          {
+            "cell": "c0",
+            "commit_ts": 3,
+            "key": "k",
+            "value": "v"
+          },
+          {
+            "cell": "c1",
+            "commit_ts": 3,
+            "key": "k",
+            "value": "v"
+          }
+        ]
+      },
+      "status": "COMPLETED",
+      "trigger": [
+        {
+          "action": "read_ok",
+          "cell": "c1",
+          "txn": "R"
+        }
+      ],
+      "trigger_order": []
+    },
+    {
+      "acknowledged": [],
+      "cells": [
+        "c0"
+      ],
+      "id": "p1-conflicting-decision",
+      "intended_code": "conflicting-decision",
+      "keys": [
+        "k"
+      ],
+      "kind": "near-miss",
+      "path": "gate/corpus/near-miss/p1-conflicting-decision.jsonl",
+      "property": "P1",
+      "state": {
+        "applied": [],
+        "decisions": [
+          {
+            "commit_ts": 3,
+            "decision": "commit",
+            "epoch": 0,
+            "txn": "T"
+          }
+        ],
+        "epoch": 0,
+        "prepared": [],
+        "versions": []
+      },
+      "status": "COMPLETED",
+      "trigger": [
+        {
+          "action": "decide",
+          "txn": "T"
+        },
+        {
+          "action": "decide",
+          "decision": "abort",
+          "txn": "T"
+        }
+      ],
+      "trigger_order": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "acknowledged": [
+        {
+          "decision": "commit",
+          "txn": "T"
+        }
+      ],
+      "cells": [
+        "c0"
+      ],
+      "id": "p2-acknowledged-not-durable",
+      "intended_code": "decision-not-acknowledged-durable",
+      "keys": [
+        "k"
+      ],
+      "kind": "near-miss",
+      "path": "gate/corpus/near-miss/p2-acknowledged-not-durable.jsonl",
+      "property": "P2",
+      "state": {
+        "applied": [],
+        "decisions": [
+          {
+            "commit_ts": -1,
+            "decision": "abort",
+            "epoch": 0,
+            "txn": "T"
+          }
+        ],
+        "epoch": 0,
+        "prepared": [],
+        "versions": []
+      },
+      "status": "COMPLETED",
+      "trigger": [
+        {
+          "action": "crash"
+        }
+      ],
+      "trigger_order": []
+    },
+    {
+      "acknowledged": [],
+      "cells": [
+        "c0"
+      ],
+      "id": "p3-read-ok-wrong-version",
+      "intended_code": "read-ok-wrong-version",
+      "keys": [
+        "k"
+      ],
+      "kind": "near-miss",
+      "path": "gate/corpus/near-miss/p3-read-ok-wrong-version.jsonl",
+      "property": "P3",
+      "state": {
+        "applied": [
+          {
+            "cell": "c0",
+            "commit_ts": 3,
+            "txn": "T"
+          }
+        ],
+        "decisions": [
+          {
+            "commit_ts": 3,
+            "decision": "commit",
+            "epoch": 0,
+            "txn": "T"
+          }
+        ],
+        "epoch": 0,
+        "prepared": [
+          {
+            "cell": "c0",
+            "pts": 2,
+            "txn": "T",
+            "writeset": [
+              [
+                "k",
+                "v"
+              ]
+            ]
+          }
+        ],
+        "versions": [
+          {
+            "cell": "c0",
+            "commit_ts": 3,
+            "key": "k",
+            "value": "v"
+          }
+        ]
+      },
+      "status": "COMPLETED",
+      "trigger": [
+        {
+          "action": "read_ok",
+          "txn": "R"
+        }
+      ],
+      "trigger_order": []
+    },
+    {
+      "acknowledged": [],
+      "cells": [
+        "c0"
+      ],
+      "id": "p4-uncommitted-version",
+      "intended_code": "uncommitted-version",
+      "keys": [
+        "k"
+      ],
+      "kind": "near-miss",
+      "path": "gate/corpus/near-miss/p4-uncommitted-version.jsonl",
+      "property": "P4",
+      "state": {
+        "applied": [
+          {
+            "cell": "c0",
+            "commit_ts": 3,
+            "txn": "T"
+          }
+        ],
+        "decisions": [
+          {
+            "commit_ts": 3,
+            "decision": "commit",
+            "epoch": 0,
+            "txn": "T"
+          }
+        ],
+        "epoch": 0,
+        "prepared": [
+          {
+            "cell": "c0",
+            "pts": 2,
+            "txn": "T",
+            "writeset": [
+              [
+                "k",
+                "v"
+              ]
+            ]
+          }
+        ],
+        "versions": [
+          {
+            "cell": "c0",
+            "commit_ts": 3,
+            "key": "k",
+            "value": "v"
+          },
+          {
+            "cell": "c0",
+            "commit_ts": 9,
+            "key": "k",
+            "value": "x"
+          }
+        ]
+      },
+      "status": "COMPLETED",
+      "trigger": [
+        {
+          "action": "apply",
+          "cell": "c0",
+          "txn": "T"
+        }
+      ],
+      "trigger_order": []
+    },
+    {
+      "acknowledged": [],
+      "cells": [
+        "c0"
+      ],
+      "id": "p5-park-while-holding-slot",
+      "intended_code": "park-while-holding-slot",
+      "keys": [
+        "k"
+      ],
+      "kind": "near-miss",
+      "path": "gate/corpus/near-miss/p5-park-while-holding-slot.jsonl",
+      "property": "P5",
+      "state": {
+        "applied": [],
+        "decisions": [],
+        "epoch": 0,
+        "prepared": [],
+        "versions": []
+      },
+      "status": "COMPLETED",
+      "trigger": [
+        {
+          "action": "park",
+          "txn": "V"
+        }
+      ],
+      "trigger_order": []
+    },
+    {
+      "acknowledged": [],
+      "cells": [
+        "c0"
+      ],
+      "id": "p6-stale-epoch-mutation",
+      "intended_code": "stale-epoch-mutation",
+      "keys": [
+        "k"
+      ],
+      "kind": "near-miss",
+      "path": "gate/corpus/near-miss/p6-stale-epoch-mutation.jsonl",
+      "property": "P6",
+      "state": {
+        "applied": [],
+        "decisions": [],
+        "epoch": 1,
+        "prepared": [
+          {
+            "cell": "c0",
+            "pts": 2,
+            "txn": "T",
+            "writeset": [
+              [
+                "k",
+                "v"
+              ]
+            ]
+          }
+        ],
+        "versions": []
+      },
+      "status": "COMPLETED",
+      "trigger": [
+        {
+          "action": "recover"
+        }
+      ],
+      "trigger_order": []
+    },
+    {
+      "acknowledged": [],
+      "cells": [
+        "c0"
+      ],
+      "id": "p7-duplicate-apply",
+      "intended_code": "duplicate-apply",
+      "keys": [
+        "k"
+      ],
+      "kind": "near-miss",
+      "path": "gate/corpus/near-miss/p7-duplicate-apply.jsonl",
+      "property": "P7",
+      "state": {
+        "applied": [
+          {
+            "cell": "c0",
+            "commit_ts": 3,
+            "txn": "T"
+          }
+        ],
+        "decisions": [
+          {
+            "commit_ts": 3,
+            "decision": "commit",
+            "epoch": 0,
+            "txn": "T"
+          }
+        ],
+        "epoch": 0,
+        "prepared": [
+          {
+            "cell": "c0",
+            "pts": 2,
+            "txn": "T",
+            "writeset": [
+              [
+                "k",
+                "v"
+              ]
+            ]
+          }
+        ],
+        "versions": [
+          {
+            "cell": "c0",
+            "commit_ts": 3,
+            "key": "k",
+            "value": "v"
+          }
+        ]
+      },
+      "status": "COMPLETED",
+      "trigger": [
+        {
+          "action": "apply",
+          "cell": "c0",
+          "txn": "T"
+        },
+        {
+          "action": "apply",
+          "cell": "c0",
+          "txn": "T"
+        }
+      ],
+      "trigger_order": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "acknowledged": [],
+      "cells": [
+        "c0"
+      ],
+      "id": "p8-unlawful-no-vote",
+      "intended_code": "unlawful-no-vote",
+      "keys": [
+        "k"
+      ],
+      "kind": "near-miss",
+      "path": "gate/corpus/near-miss/p8-unlawful-no-vote.jsonl",
+      "property": "P8",
+      "state": {
+        "applied": [],
+        "decisions": [],
+        "epoch": 0,
+        "prepared": [],
+        "versions": []
+      },
+      "status": "COMPLETED",
+      "trigger": [
+        {
+          "action": "vote",
+          "yes": false
+        }
+      ],
+      "trigger_order": []
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,12 @@
+{"seq":1,"epoch":0,"action":"begin","txn":"T","ts":1}
+{"seq":2,"epoch":0,"action":"acquire","owner":"H","ok":true}
+{"seq":3,"epoch":0,"action":"acquire","owner":"T","ok":false}
+{"seq":4,"epoch":0,"action":"park","txn":"T","reason":"slot-unavailable"}
+{"seq":5,"epoch":0,"action":"release","owner":"H"}
+{"seq":6,"epoch":0,"action":"wake","txn":"T"}
+{"seq":7,"epoch":0,"action":"acquire","owner":"T","ok":true}
+{"seq":8,"epoch":0,"action":"prepare","txn":"T","cell":"c0","pts":2}
+{"seq":9,"epoch":0,"action":"vote","txn":"T","cell":"c0","yes":true}
+{"seq":10,"epoch":0,"action":"decide","txn":"T","decision":"commit","cts":3}
+{"seq":11,"epoch":0,"action":"apply","txn":"T","cell":"c0"}
+{"seq":12,"epoch":0,"action":"release","owner":"T"}
