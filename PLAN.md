@@ -295,7 +295,7 @@ gate/                       sealed before runs
 
 mutants/                    m1-m13, gate calibration
 tests/public/               mirrored into bundle/
-runner/                     prepare, launch, collect, score
+runner/                     prepare, probe, preflight, dry-run, launch, collect, freeze, score
 runs/<arm>-<rep>/           one isolated workspace + its sessions
 results/                    metrics.json, gate.json, REPORT.md
 docs/                       design review record
@@ -533,10 +533,12 @@ Validated in S0 (exit criterion, not an assumption):
   bind-mounted Unix socket and a local forwarder. Candidate configs: omp
   custom provider `baseUrl`, or `HTTPS_PROXY` (Bun proxy support to be
   verified).
-- **Fallback A:** `unshare -U -n` around the whole omp process with the
-  same relay.
-- **Fallback B:** a separate host/worker without `reference/`, `gate/`,
-  `mutants/`, or `fixtures/`; internet egress recorded as a threat.
+- **Only selectable mechanism:** Docker `--network none` with the model
+  relay above. `unshare -U -n` cannot provide filesystem isolation on this
+  host — AppArmor denies unprivileged user namespaces and mapped-root
+  mounts/chroot — so the runner refuses rather than launching unsandboxed.
+- **Fallback B (contingency):** a separate host/worker without `reference/`,
+  `gate/`, `mutants/`, or `fixtures/`; internet egress recorded as a threat.
 
 The gate executes a submission in a minimal sandbox mounting only the
 frozen artifact and the harness; corpus, monitors, and tapes are outside.
@@ -575,8 +577,8 @@ dedicated `--session-dir`:
 | Metric | Source |
 |--------|--------|
 | Wall clock | monotonic around the process; cross-checked against transcript timestamps |
-| Input/output/cache-read/cache-write tokens | sum of `model_usage.usage` |
-| Cost (USD) | sum of `model_usage.usage.cost.total` |
+| Input/output/cache-read/cache-write tokens | sum of assistant `message.usage` per request; `model_usage` calls are auxiliary and reported apart |
+| Cost (USD) | sum of assistant `message.usage.cost` per request; auxiliary `model_usage` cost is reported separately |
 | Model requests, tool calls, turns | transcript records |
 | Cap hits | exit code and cap markers |
 | Gate outcome | separate process after the artifact is frozen |
@@ -740,7 +742,7 @@ incomplete outcome.
 | D5 | Gate is property-based, not differential | Avoids reference coupling | Differential (rejected) |
 | D6 | 3 arms × 3 reps | Measures variance | 3 × 1 (cheaper) |
 | D7 | Fencing is a scored axis | Main anti-memorization device | Drop it if it makes everything fail |
-| D8 | Container with model relay; unshare fallback | Answer isolation mandatory | Separate host (fallback B) |
+| D8 | Docker `--network none` with a model relay; `unshare` unavailable (AppArmor); separate-host contingency | Answer isolation mandatory | Separate host (fallback B) |
 | D9 | One action per step; acquire/mutate/release are separate steps | Keeps the slot-held-across-park bug reachable; no batch atomicity | Compound indivisible steps (rejected: removes the bug) |
 | D10 | Cell-local visibility + decision agreement, not atomic cross-cell visibility | Frozen contract; C1 determines it | Atomic visibility (deferred, would need a new monitor) |
 | D11 | Apply identity `(txn, cell)`, stable across epochs | Idempotent recovery; duplicate apply is distinguishable from conflicting decision | Per-epoch identity (rejected: hides duplicate apply) |
