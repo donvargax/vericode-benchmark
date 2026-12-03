@@ -308,7 +308,8 @@ bundle, never mounted into an arm, and are excluded by hash audit.
 
 ## 3. Runtime and trace contract
 
-`harness/runtime.py` is stdlib-only Python 3.12.
+`harness/runtime.py` is stdlib-only Python (3.12.16 from the pinned dev
+shell).
 
 ```python
 class Runtime:
@@ -393,7 +394,9 @@ published as fixed interfaces before the freeze:
 
 ### 4.3 Lean
 
-Lean 4.36.0, no Mathlib, offline.
+Lean 4.35.0 with Lake 5.0.0-src, no Mathlib, offline. `flake.nix` is the
+pin; the worker realizes it from `cache.nixos.org`. The earlier 4.36.0
+target is not reachable on a worker with no IPv4 route to GitHub.
 
 ```
 reference/lean/Tessera/
@@ -410,7 +413,9 @@ assumptions.
 
 ### 4.4 TLA+
 
-tla2tools 1.7.4 / TLC 2026.12.01. `reference/tla/Tessera.tla` mirrors the
+tlaplus 1.7.4, whose TLC reports 2.19; `flake.nix` is the pin. The earlier
+2026.12.01 target is a GitHub-only build and is not reachable from the
+worker. `reference/tla/Tessera.tla` mirrors the
 Lean model action for action; `Tessera.cfg` fixes constants; `Trace.tla`
 accepts legal and rejects illegal traces. The gate records the exact
 bounds, checks, state count, runtime, and outcome.
