@@ -62,7 +62,7 @@ def main() -> None:
     for text, x in [("18", 190), ("5.89", 240), ("106/144", 340), ("2/18", 440), ("0.29", 520), ("5.29–6.49", 590)]:
         out.append(f'    <text x="{x}" y="{y}" fill="#e6edf3" font-size="12">{esc(text)}</text>')
 
-    out.append('    <text x="60" y="500" fill="#e6edf3" font-size="12" font-weight="600">Per-run hidden tapes · ordered by tapes passed</text>')
+    out.append('    <text x="60" y="490" fill="#e6edf3" font-size="12" font-weight="600">Per-run hidden tapes · ordered by tapes passed</text>')
     columns = []
     for group_name, _, color, runs in GROUPS:
         columns.extend((group_name, color, rep, passed, fails) for rep, passed, fails in runs)
@@ -72,12 +72,12 @@ def main() -> None:
     for idx, (group_name, color, rep, passed, fails) in enumerate(columns):
         x = base_x + idx * col_w
         label = f"{group_name[0].lower()}-{rep}"
-        out.append(f'    <text x="{x + cell_w/2}" y="515" fill="#8b949e" font-size="7" text-anchor="middle">{label}</text>')
+        out.append(f'    <text x="{x + cell_w/2}" y="520" fill="#8b949e" font-size="7" text-anchor="middle">{label}</text>')
     for group_index, (group_name, _, color, runs) in enumerate(GROUPS):
         centre = base_x + (group_index * 6 + 3) * col_w - col_w / 2
-        out.append(f'    <text x="{centre:.0f}" y="500" fill="{color}" font-size="11" font-weight="700" text-anchor="middle">{group_name}</text>')
+        out.append(f'    <text x="{centre:.0f}" y="506" fill="{color}" font-size="11" font-weight="700" text-anchor="middle">{group_name}</text>')
 
-    row_y = [528 + i * 26 for i in range(len(ROWS))]
+    row_y = [532 + i * 26 for i in range(len(ROWS))]
     for r, row_name in enumerate(ROWS):
         out.append(f'    <text x="52" y="{row_y[r] + 15}" fill="#8b949e" font-size="9" text-anchor="end">{row_name}</text>')
     for idx, (group_name, color, rep, passed, fails) in enumerate(columns):
