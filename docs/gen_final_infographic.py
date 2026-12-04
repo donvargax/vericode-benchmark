@@ -26,7 +26,7 @@ def main() -> None:
     out.append('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">')
     out.append('  <rect x="0" y="0" width="1200" height="900" fill="#0d1117"/>')
     out.append('  <g font-family="DejaVu Sans, sans-serif">')
-    out.append('    <text x="40" y="44" fill="#e6edf3" font-size="26" font-weight="700">Tessera 3×3 — final</text>')
+    out.append('    <text x="40" y="44" fill="#e6edf3" font-size="26" font-weight="700">Tessera benchmark — 3 arms × 6 runs</text>')
     problem = [
         "The problem: a deterministic single-process two-phase commit protocol. Clients begin, read, write, commit and abort across cells with",
         "multi-version keys; a bounded lease-slot pool gates every durable mutation; instances crash and recover across epochs. The implementation",

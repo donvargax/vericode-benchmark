@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
   <rect x="0" y="0" width="1200" height="900" fill="#0d1117"/>
   <g font-family="DejaVu Sans, sans-serif">
-    <text x="40" y="44" fill="#e6edf3" font-size="26" font-weight="700">Tessera 3×3 — final</text>
+    <text x="40" y="44" fill="#e6edf3" font-size="26" font-weight="700">Tessera benchmark — 3 arms × 6 runs</text>
     <text x="40" y="75" fill="#c9d1d9" font-size="11.5">The problem: a deterministic single-process two-phase commit protocol. Clients begin, read, write, commit and abort across cells with</text>
     <text x="40" y="93" fill="#c9d1d9" font-size="11.5">multi-version keys; a bounded lease-slot pool gates every durable mutation; instances crash and recover across epochs. The implementation</text>
     <text x="40" y="111" fill="#c9d1d9" font-size="11.5">must satisfy eight properties under adversarial schedules: decision agreement, durability/application, cell-local visibility, no phantom, bounded</text>
