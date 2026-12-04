@@ -54,11 +54,11 @@
     <rect x="120" y="550" width="46" height="20" rx="3" fill="#3fb950"/><rect x="176" y="550" width="46" height="20" rx="3" fill="#3fb950"/><rect x="232" y="550" width="46" height="20" rx="3" fill="#3fb950"/><rect x="288" y="550" width="46" height="20" rx="3" fill="#3fb950"/><rect x="344" y="550" width="46" height="20" rx="3" fill="#3fb950"/><rect x="400" y="550" width="46" height="20" rx="3" fill="#3fb950"/><rect x="456" y="550" width="46" height="20" rx="3" fill="#3fb950"/><rect x="512" y="550" width="46" height="20" rx="3" fill="#3fb950"/><rect x="568" y="550" width="46" height="20" rx="3" fill="#3fb950"/>
 
     <text x="680" y="350" fill="#e6edf3" font-size="14" font-weight="600">Arm totals · 3 runs each</text>
-    <text x="680" y="376" fill="#d2a8ff" font-size="12" font-weight="600">Lean arm · Lean · avg 6.67/8 · 20/24 · 1 pass</text>
+    <text x="680" y="376" fill="#d2a8ff" font-size="12" font-weight="600">Lean · avg 6.67/8 · 20/24 · 1 pass</text>
     <text x="680" y="394" fill="#8b949e" font-size="11">8/8, 6/8, 6/8 · 85.6M tok · $0.93 · 116m</text>
-    <text x="680" y="420" fill="#79c0ff" font-size="12" font-weight="600">raw arm · Python · avg 5.67/8 · 17/24 · best 7/8</text>
+    <text x="680" y="420" fill="#79c0ff" font-size="12" font-weight="600">raw · Python · avg 5.67/8 · 17/24 · best 7/8</text>
     <text x="680" y="438" fill="#8b949e" font-size="11">7/8, 5/8, 5/8 · 38.9M tok · $0.68 · 59m</text>
-    <text x="680" y="464" fill="#ffa657" font-size="12" font-weight="600">TLA+ arm · Python + TLA+ · avg 5.33/8 · 16/24</text>
+    <text x="680" y="464" fill="#ffa657" font-size="12" font-weight="600">TLA+ · Python+TLA+ · avg 5.33/8 · 16/24</text>
     <text x="680" y="482" fill="#8b949e" font-size="11">6/8, 6/8, 4/8 · 101.8M tok · $1.23 · 147m</text>
     <text x="680" y="508" fill="#e6edf3" font-size="11" font-weight="600">overall avg 5.89/8 · 73.6% (53/72)</text>
 
