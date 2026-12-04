@@ -1,0 +1,34 @@
+{
+  "base": "legal_t1",
+  "budget": 2000,
+  "complete": false,
+  "decided_at": {
+    "C": 0,
+    "H": 7
+  },
+  "mutation": {
+    "appended": 1993,
+    "indices": [
+      14,
+      15,
+      16
+    ],
+    "kind": "remove-decide-apply-release"
+  },
+  "read_ts": {},
+  "requested_at": {
+    "C": 4,
+    "H": 0
+  },
+  "trace": "illegal_starvation",
+  "values": {},
+  "window": 8,
+  "writesets": {
+    "12": {
+      "k": "c"
+    },
+    "5": {
+      "k": "h"
+    }
+  }
+}

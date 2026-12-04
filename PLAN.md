@@ -276,7 +276,7 @@ bundle/                     frozen task bundle; the only thing an arm sees
   tests/public/             8 public tests, one per property
   impl.py                   stub with method signatures
   lean/                     pinned toolchain note; empty project skeleton
-  tla/                      tla2tools.jar; empty spec skeleton
+  tla/                      pinned toolchain note; empty spec skeleton
 
 reference/                  not mounted into an arm
   impl.py                   correct Python reference
@@ -295,7 +295,7 @@ gate/                       sealed before runs
 
 mutants/                    m1-m13, gate calibration
 tests/public/               mirrored into bundle/
-runner/                     prepare, launch, collect, score
+runner/                     prepare, probe, preflight, dry-run, launch, collect, freeze, score
 runs/<arm>-<rep>/           one isolated workspace + its sessions
 results/                    metrics.json, gate.json, REPORT.md
 docs/                       design review record
@@ -308,7 +308,8 @@ bundle, never mounted into an arm, and are excluded by hash audit.
 
 ## 3. Runtime and trace contract
 
-`harness/runtime.py` is stdlib-only Python 3.12.
+`harness/runtime.py` is stdlib-only Python (3.12.16 from the pinned dev
+shell).
 
 ```python
 class Runtime:
@@ -393,7 +394,9 @@ published as fixed interfaces before the freeze:
 
 ### 4.3 Lean
 
-Lean 4.36.0, no Mathlib, offline.
+Lean 4.35.0 with Lake 5.0.0-src, no Mathlib, offline. `flake.nix` is the
+pin; the worker realizes it from `cache.nixos.org`. The earlier 4.36.0
+target is not reachable on a worker with no IPv4 route to GitHub.
 
 ```
 reference/lean/Tessera/
@@ -410,7 +413,9 @@ assumptions.
 
 ### 4.4 TLA+
 
-tla2tools 1.7.4 / TLC 2026.12.01. `reference/tla/Tessera.tla` mirrors the
+tlaplus 1.7.4, whose TLC reports 2.19; `flake.nix` is the pin. The earlier
+2026.12.01 target is a GitHub-only build and is not reachable from the
+worker. `reference/tla/Tessera.tla` mirrors the
 Lean model action for action; `Tessera.cfg` fixes constants; `Trace.tla`
 accepts legal and rejects illegal traces. The gate records the exact
 bounds, checks, state count, runtime, and outcome.
@@ -528,10 +533,12 @@ Validated in S0 (exit criterion, not an assumption):
   bind-mounted Unix socket and a local forwarder. Candidate configs: omp
   custom provider `baseUrl`, or `HTTPS_PROXY` (Bun proxy support to be
   verified).
-- **Fallback A:** `unshare -U -n` around the whole omp process with the
-  same relay.
-- **Fallback B:** a separate host/worker without `reference/`, `gate/`,
-  `mutants/`, or `fixtures/`; internet egress recorded as a threat.
+- **Only selectable mechanism:** Docker `--network none` with the model
+  relay above. `unshare -U -n` cannot provide filesystem isolation on this
+  host — AppArmor denies unprivileged user namespaces and mapped-root
+  mounts/chroot — so the runner refuses rather than launching unsandboxed.
+- **Fallback B (contingency):** a separate host/worker without `reference/`,
+  `gate/`, `mutants/`, or `fixtures/`; internet egress recorded as a threat.
 
 The gate executes a submission in a minimal sandbox mounting only the
 frozen artifact and the harness; corpus, monitors, and tapes are outside.
@@ -570,8 +577,8 @@ dedicated `--session-dir`:
 | Metric | Source |
 |--------|--------|
 | Wall clock | monotonic around the process; cross-checked against transcript timestamps |
-| Input/output/cache-read/cache-write tokens | sum of `model_usage.usage` |
-| Cost (USD) | sum of `model_usage.usage.cost.total` |
+| Input/output/cache-read/cache-write tokens | sum of assistant `message.usage` per request; `model_usage` calls are auxiliary and reported apart |
+| Cost (USD) | sum of assistant `message.usage.cost` per request; auxiliary `model_usage` cost is reported separately |
 | Model requests, tool calls, turns | transcript records |
 | Cap hits | exit code and cap markers |
 | Gate outcome | separate process after the artifact is frozen |
@@ -735,7 +742,7 @@ incomplete outcome.
 | D5 | Gate is property-based, not differential | Avoids reference coupling | Differential (rejected) |
 | D6 | 3 arms × 3 reps | Measures variance | 3 × 1 (cheaper) |
 | D7 | Fencing is a scored axis | Main anti-memorization device | Drop it if it makes everything fail |
-| D8 | Container with model relay; unshare fallback | Answer isolation mandatory | Separate host (fallback B) |
+| D8 | Docker `--network none` with a model relay; `unshare` unavailable (AppArmor); separate-host contingency | Answer isolation mandatory | Separate host (fallback B) |
 | D9 | One action per step; acquire/mutate/release are separate steps | Keeps the slot-held-across-park bug reachable; no batch atomicity | Compound indivisible steps (rejected: removes the bug) |
 | D10 | Cell-local visibility + decision agreement, not atomic cross-cell visibility | Frozen contract; C1 determines it | Atomic visibility (deferred, would need a new monitor) |
 | D11 | Apply identity `(txn, cell)`, stable across epochs | Idempotent recovery; duplicate apply is distinguishable from conflicting decision | Per-epoch identity (rejected: hides duplicate apply) |

@@ -1,0 +1,6 @@
+{"seq":1,"epoch":0,"action":"begin","txn":"T","ts":1}
+{"seq":2,"epoch":0,"action":"prepare","txn":"T","cell":"c0","pts":2}
+{"seq":3,"epoch":0,"action":"vote","txn":"T","cell":"c0","yes":true}
+{"seq":4,"epoch":0,"action":"abort","txn":"T","cell":"c0"}
+{"seq":5,"epoch":0,"action":"crash"}
+{"seq":6,"epoch":1,"action":"recover"}

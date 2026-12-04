@@ -1,0 +1,40 @@
+{
+  "base": "legal_c2",
+  "budget": 2000,
+  "complete": true,
+  "decided_at": {
+    "R": 0,
+    "T1": 7,
+    "T2": 15
+  },
+  "mutation": {
+    "kind": "remove-applies-and-reads-change-votes-decisions",
+    "removed_actions": [
+      "apply",
+      "read_ok"
+    ]
+  },
+  "read_ts": {},
+  "requested_at": {
+    "R": 0,
+    "T1": 0,
+    "T2": 0
+  },
+  "trace": "illegal_no_commit",
+  "values": {},
+  "window": 8,
+  "writesets": {
+    "11": {
+      "k1": "b"
+    },
+    "12": {
+      "k1": "b"
+    },
+    "3": {
+      "k0": "a"
+    },
+    "4": {
+      "k0": "a"
+    }
+  }
+}

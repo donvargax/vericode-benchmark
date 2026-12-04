@@ -1,0 +1,44 @@
+{
+  "base": "legal_c1",
+  "budget": 2000,
+  "complete": true,
+  "decided_at": {
+    "R": 0,
+    "T": 17,
+    "T0": 7
+  },
+  "mutation": {
+    "event": {
+      "action": "apply",
+      "cell": "c1",
+      "epoch": 1,
+      "seq": 27,
+      "txn": "T"
+    },
+    "index": 27,
+    "kind": "insert"
+  },
+  "read_ts": {},
+  "requested_at": {
+    "R": 0,
+    "T": 0,
+    "T0": 0
+  },
+  "trace": "illegal_duplicate_apply",
+  "values": {},
+  "window": 8,
+  "writesets": {
+    "13": {
+      "k": "new"
+    },
+    "14": {
+      "k": "new"
+    },
+    "3": {
+      "k": "old"
+    },
+    "4": {
+      "k": "old"
+    }
+  }
+}

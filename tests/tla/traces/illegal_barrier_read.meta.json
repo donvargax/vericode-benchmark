@@ -1,0 +1,38 @@
+{
+  "base": "legal_t3",
+  "budget": 2000,
+  "complete": true,
+  "decided_at": {
+    "R": 0,
+    "T": 14
+  },
+  "mutation": {
+    "from": {
+      "action": "read"
+    },
+    "index": 8,
+    "kind": "change",
+    "to": {
+      "action": "read_ok",
+      "cell": "c0",
+      "epoch": 0,
+      "key": "k",
+      "seq": 8,
+      "txn": "R",
+      "value": "new"
+    }
+  },
+  "read_ts": {},
+  "requested_at": {
+    "R": 0,
+    "T": 0
+  },
+  "trace": "illegal_barrier_read",
+  "values": {},
+  "window": 8,
+  "writesets": {
+    "5": {
+      "k": "new"
+    }
+  }
+}

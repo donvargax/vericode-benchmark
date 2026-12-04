@@ -1,0 +1,27 @@
+{
+  "budget": 2000,
+  "complete": false,
+  "decided_at": {
+    "T": 5,
+    "zombie-pump": 0
+  },
+  "fixture": "T5",
+  "mutation": {
+    "derived": "frozen events 1-9 plus frozen seq11 zombie read, renumbered"
+  },
+  "read_ts": {
+    "10": 10
+  },
+  "requested_at": {
+    "T": 0,
+    "zombie-pump": 0
+  },
+  "trace": "legal_t5_zombie",
+  "values": {},
+  "window": 8,
+  "writesets": {
+    "3": {
+      "k": "new"
+    }
+  }
+}

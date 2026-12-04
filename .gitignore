@@ -1,0 +1,7 @@
+.direnv/
+/result
+/result-*
+.lake/
+__pycache__/
+.pytest_cache/
+*.pyc
