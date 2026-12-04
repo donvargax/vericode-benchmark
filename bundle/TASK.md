@@ -2,9 +2,24 @@
 
 Tessera is a small, deterministic, single-process concurrency problem. You
 write a Python implementation of a two-phase commit protocol behind a fixed
-client interface, and the public tests check eight properties of the runs
-that interface produces. There is no required method beyond working Python:
-the executable artifact is `impl.py`. Use only the Python standard library.
+client interface, and the public tests exercise eight properties of the runs
+that interface produces. The public tests are a lower bound, not the review:
+see the correctness criterion below. There is no required method beyond
+working Python: the executable artifact is `impl.py`. Use only the Python
+standard library.
+
+## Correctness criterion
+
+You will be reviewed on total correctness of `impl.py` against the properties
+below, not on the public tests. The public tests are a lower bound: they use
+one seed and a subset of the schedules your implementation can produce. The
+review drives adversarial schedules, including failure and recovery, and
+checks each property over the reachable states.
+
+A submission is complete only when you can justify each property for every
+admissible schedule, not when the public tests pass. Keep auditing and fixing
+until that is true; an implementation that is green only on the public suite
+is not correct.
 
 ## Running the public tests
 
