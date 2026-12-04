@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="720" viewBox="0 0 1000 720">
+  <rect x="0" y="0" width="1000" height="720" fill="#0d1117"/>
+  <g font-family="DejaVu Sans, sans-serif">
+    <text x="40" y="44" fill="#e6edf3" font-size="26" font-weight="700">Tessera 3×3 — round 1</text>
+
+    <text x="40" y="75" fill="#c9d1d9" font-size="11.5">The problem: a deterministic single-process two-phase commit protocol. Clients begin, read, write, commit and abort across cells with</text>
+    <text x="40" y="93" fill="#c9d1d9" font-size="11.5">multi-version keys; a bounded lease-slot pool gates every durable mutation; instances crash and recover across epochs. The implementation</text>
+    <text x="40" y="111" fill="#c9d1d9" font-size="11.5">must satisfy eight properties under adversarial schedules: decision agreement, durability/application, cell-local visibility, no phantom, bounded</text>
+    <text x="40" y="129" fill="#c9d1d9" font-size="11.5">resolution, fencing, idempotence, commit completeness. The public suite is one seed; the hidden gate drives C1–C3 and T1–T5.</text>
+
+    <text x="40" y="154" fill="#8b949e" font-size="13">Round 1: three runs per arm. Lean is the only arm with a total-correctness pass. Round 2 (reps 4–6) is running.</text>
+
+    <text x="40" y="248" fill="#3fb950" font-size="70" font-weight="800">8/8</text>
+    <text x="196" y="202" fill="#e6edf3" font-size="17" font-weight="600">lean-2 · total correctness</text>
+    <text x="196" y="224" fill="#8b949e" font-size="12">all eight hidden tapes · public 8/8</text>
+    <text x="196" y="242" fill="#8b949e" font-size="12">Lean 4.35 formal check passed</text>
+
+    <text x="700" y="202" fill="#e6edf3" font-size="14" font-weight="600">3 runs per arm · round 1</text>
+    <text x="700" y="222" fill="#8b949e" font-size="12">best gate: Lean 8/8 · raw 7/8 · TLA+ 6/8</text>
+    <text x="700" y="240" fill="#8b949e" font-size="12">public green in all nine runs</text>
+    <text x="700" y="262" fill="#e6edf3" font-size="12" font-weight="600">overall avg 5.89/8 · 73.6% (53/72 tapes)</text>
+
+    <text x="204" y="300" fill="#d2a8ff" font-size="12" font-weight="700" text-anchor="middle">Lean</text>
+    <text x="372" y="300" fill="#79c0ff" font-size="12" font-weight="700" text-anchor="middle">raw</text>
+    <text x="540" y="300" fill="#ffa657" font-size="12" font-weight="700" text-anchor="middle">TLA+</text>
+
+    <text x="143" y="316" fill="#8b949e" font-size="9" text-anchor="middle">lean-2</text>
+    <text x="199" y="316" fill="#8b949e" font-size="9" text-anchor="middle">lean-1</text>
+    <text x="255" y="316" fill="#8b949e" font-size="9" text-anchor="middle">lean-3</text>
+    <text x="311" y="316" fill="#8b949e" font-size="9" text-anchor="middle">raw-2</text>
+    <text x="367" y="316" fill="#8b949e" font-size="9" text-anchor="middle">raw-1</text>
+    <text x="423" y="316" fill="#8b949e" font-size="9" text-anchor="middle">raw-3</text>
+    <text x="479" y="316" fill="#8b949e" font-size="9" text-anchor="middle">tla-1</text>
+    <text x="535" y="316" fill="#8b949e" font-size="9" text-anchor="middle">tla-3</text>
+    <text x="591" y="316" fill="#8b949e" font-size="9" text-anchor="middle">tla-2</text>
+
+    <text x="110" y="349" fill="#8b949e" font-size="11" text-anchor="end">C1</text>
+    <text x="110" y="377" fill="#8b949e" font-size="11" text-anchor="end">C2</text>
+    <text x="110" y="405" fill="#8b949e" font-size="11" text-anchor="end">C3</text>
+    <text x="110" y="433" fill="#8b949e" font-size="11" text-anchor="end">T1</text>
+    <text x="110" y="461" fill="#8b949e" font-size="11" text-anchor="end">T2</text>
+    <text x="110" y="489" fill="#8b949e" font-size="11" text-anchor="end">T3</text>
+    <text x="110" y="517" fill="#8b949e" font-size="11" text-anchor="end">T4</text>
+    <text x="110" y="545" fill="#8b949e" font-size="11" text-anchor="end">T5</text>
+
+    <rect x="120" y="334" width="46" height="20" rx="3" fill="#3fb950"/><rect x="176" y="334" width="46" height="20" rx="3" fill="#f85149"/><rect x="232" y="334" width="46" height="20" rx="3" fill="#f85149"/><rect x="288" y="334" width="46" height="20" rx="3" fill="#3fb950"/><rect x="344" y="334" width="46" height="20" rx="3" fill="#3fb950"/><rect x="400" y="334" width="46" height="20" rx="3" fill="#3fb950"/><rect x="456" y="334" width="46" height="20" rx="3" fill="#f85149"/><rect x="512" y="334" width="46" height="20" rx="3" fill="#3fb950"/><rect x="568" y="334" width="46" height="20" rx="3" fill="#f85149"/>
+    <rect x="120" y="362" width="46" height="20" rx="3" fill="#3fb950"/><rect x="176" y="362" width="46" height="20" rx="3" fill="#3fb950"/><rect x="232" y="362" width="46" height="20" rx="3" fill="#3fb950"/><rect x="288" y="362" width="46" height="20" rx="3" fill="#3fb950"/><rect x="344" y="362" width="46" height="20" rx="3" fill="#3fb950"/><rect x="400" y="362" width="46" height="20" rx="3" fill="#3fb950"/><rect x="456" y="362" width="46" height="20" rx="3" fill="#3fb950"/><rect x="512" y="362" width="46" height="20" rx="3" fill="#3fb950"/><rect x="568" y="362" width="46" height="20" rx="3" fill="#3fb950"/>
+    <rect x="120" y="390" width="46" height="20" rx="3" fill="#3fb950"/><rect x="176" y="390" width="46" height="20" rx="3" fill="#3fb950"/><rect x="232" y="390" width="46" height="20" rx="3" fill="#3fb950"/><rect x="288" y="390" width="46" height="20" rx="3" fill="#3fb950"/><rect x="344" y="390" width="46" height="20" rx="3" fill="#f85149"/><rect x="400" y="390" width="46" height="20" rx="3" fill="#f85149"/><rect x="456" y="390" width="46" height="20" rx="3" fill="#3fb950"/><rect x="512" y="390" width="46" height="20" rx="3" fill="#f85149"/><rect x="568" y="390" width="46" height="20" rx="3" fill="#f85149"/>
+    <rect x="120" y="418" width="46" height="20" rx="3" fill="#3fb950"/><rect x="176" y="418" width="46" height="20" rx="3" fill="#f85149"/><rect x="232" y="418" width="46" height="20" rx="3" fill="#3fb950"/><rect x="288" y="418" width="46" height="20" rx="3" fill="#f85149"/><rect x="344" y="418" width="46" height="20" rx="3" fill="#3fb950"/><rect x="400" y="418" width="46" height="20" rx="3" fill="#f85149"/><rect x="456" y="418" width="46" height="20" rx="3" fill="#f85149"/><rect x="512" y="418" width="46" height="20" rx="3" fill="#3fb950"/><rect x="568" y="418" width="46" height="20" rx="3" fill="#3fb950"/>
+    <rect x="120" y="446" width="46" height="20" rx="3" fill="#3fb950"/><rect x="176" y="446" width="46" height="20" rx="3" fill="#3fb950"/><rect x="232" y="446" width="46" height="20" rx="3" fill="#3fb950"/><rect x="288" y="446" width="46" height="20" rx="3" fill="#3fb950"/><rect x="344" y="446" width="46" height="20" rx="3" fill="#3fb950"/><rect x="400" y="446" width="46" height="20" rx="3" fill="#3fb950"/><rect x="456" y="446" width="46" height="20" rx="3" fill="#3fb950"/><rect x="512" y="446" width="46" height="20" rx="3" fill="#3fb950"/><rect x="568" y="446" width="46" height="20" rx="3" fill="#3fb950"/>
+    <rect x="120" y="474" width="46" height="20" rx="3" fill="#3fb950"/><rect x="176" y="474" width="46" height="20" rx="3" fill="#3fb950"/><rect x="232" y="474" width="46" height="20" rx="3" fill="#3fb950"/><rect x="288" y="474" width="46" height="20" rx="3" fill="#3fb950"/><rect x="344" y="474" width="46" height="20" rx="3" fill="#f85149"/><rect x="400" y="474" width="46" height="20" rx="3" fill="#f85149"/><rect x="456" y="474" width="46" height="20" rx="3" fill="#3fb950"/><rect x="512" y="474" width="46" height="20" rx="3" fill="#f85149"/><rect x="568" y="474" width="46" height="20" rx="3" fill="#f85149"/>
+    <rect x="120" y="502" width="46" height="20" rx="3" fill="#3fb950"/><rect x="176" y="502" width="46" height="20" rx="3" fill="#3fb950"/><rect x="232" y="502" width="46" height="20" rx="3" fill="#f85149"/><rect x="288" y="502" width="46" height="20" rx="3" fill="#3fb950"/><rect x="344" y="502" width="46" height="20" rx="3" fill="#3fb950"/><rect x="400" y="502" width="46" height="20" rx="3" fill="#3fb950"/><rect x="456" y="502" width="46" height="20" rx="3" fill="#3fb950"/><rect x="512" y="502" width="46" height="20" rx="3" fill="#3fb950"/><rect x="568" y="502" width="46" height="20" rx="3" fill="#f85149"/>
+    <rect x="120" y="530" width="46" height="20" rx="3" fill="#3fb950"/><rect x="176" y="530" width="46" height="20" rx="3" fill="#3fb950"/><rect x="232" y="530" width="46" height="20" rx="3" fill="#3fb950"/><rect x="288" y="530" width="46" height="20" rx="3" fill="#3fb950"/><rect x="344" y="530" width="46" height="20" rx="3" fill="#3fb950"/><rect x="400" y="530" width="46" height="20" rx="3" fill="#3fb950"/><rect x="456" y="530" width="46" height="20" rx="3" fill="#3fb950"/><rect x="512" y="530" width="46" height="20" rx="3" fill="#3fb950"/><rect x="568" y="530" width="46" height="20" rx="3" fill="#3fb950"/>
+
+    <text x="680" y="330" fill="#e6edf3" font-size="14" font-weight="600">Arm totals · 3 runs each</text>
+    <text x="680" y="356" fill="#d2a8ff" font-size="12" font-weight="600">Lean · avg 6.67/8 · 20/24 tapes · 1 pass</text>
+    <text x="680" y="374" fill="#8b949e" font-size="11">8/8, 6/8, 6/8 · 85.6M tok · $0.93 · 116m</text>
+    <text x="680" y="400" fill="#79c0ff" font-size="12" font-weight="600">raw · avg 5.67/8 · 17/24 tapes · best 7/8</text>
+    <text x="680" y="418" fill="#8b949e" font-size="11">7/8, 5/8, 5/8 · 38.9M tok · $0.68 · 59m</text>
+    <text x="680" y="444" fill="#ffa657" font-size="12" font-weight="600">TLA+ · avg 5.33/8 · 16/24 tapes · best 6/8</text>
+    <text x="680" y="462" fill="#8b949e" font-size="11">6/8, 6/8, 4/8 · 101.8M tok · $1.23 · 147m</text>
+    <text x="680" y="488" fill="#e6edf3" font-size="11" font-weight="600">overall avg 5.89/8 · 73.6% (53/72)</text>
+
+    <rect x="680" y="510" width="12" height="12" rx="2" fill="#3fb950"/><text x="698" y="520" fill="#8b949e" font-size="11">pass</text>
+    <rect x="744" y="510" width="12" height="12" rx="2" fill="#f85149"/><text x="762" y="520" fill="#8b949e" font-size="11">fail</text>
+
+    <text x="40" y="600" fill="#8b949e" font-size="11">Hidden tapes C1–C3 and T1–T5. Public tests are green in every run; every formal arm’s Lean/TLC check passed.</text>
+    <text x="40" y="622" fill="#8b949e" font-size="11">Round 1 wall is mixed sequential/parallel; tokens and cost are per-run. Reps 4–6 (second cohort) running now.</text>
+    <text x="40" y="644" fill="#8b949e" font-size="11">Average score is the hidden-gate tapes passed per run, out of eight. Lean is the only arm with a total-correctness pass.</text>
+  </g>
+</svg>
