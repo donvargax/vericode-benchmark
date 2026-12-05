@@ -8,7 +8,7 @@ named at dispatch. The worker name and zone are run state: supply them in the
 environment and never commit them.
 
 The toolchain is pinned by `flake.nix`, with `flake.lock` as the single pin. The
-devShell provides Python, pytest, Lean with Lake, a JDK, the TLA+ tools, and
+devShell provides Python, pytest, Hypothesis, Lean with Lake, a JDK, the TLA+ tools, and
 `TESSERA_TLA2TOOLS_JAR` naming the TLA+ tools jar. The locked nixpkgs revision is
 `c555305170f8bdcc9d420912c04cdf3d6d61d08c`, which resolves to:
 

@@ -11,6 +11,9 @@ behavioural result. The arms differ only in the method they are asked to use:
 - **raw** — Python and the public tests.
 - **TLA+** — Python plus a TLA+ specification checked with TLC.
 - **Lean** — Python plus a machine-checked Lean 4 development.
+- **pbt** — Python plus stateful property-based tests (Hypothesis
+  `RuleBasedStateMachine`). A follow-up arm, added after rounds 1–2; see
+  `PLAN.md` §7.
 
 This is a pilot: one problem, one model, a small number of runs. Results are
 reported per run; no significance claim is made.
@@ -60,7 +63,7 @@ vocabulary is `spec/PROTOCOL.md`. The task statement an arm sees is
 
 The toolchain is pinned only by `flake.nix` and `flake.lock`:
 
-- Python 3.12.16
+- Python 3.12.16, with pytest and Hypothesis
 - Lean 4.35.0 with Lake 5.0.0
 - tlaplus 1.7.4 (TLC 2.19)
 - OpenJDK 21

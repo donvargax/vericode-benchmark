@@ -558,6 +558,19 @@ and task statement. Only the method section differs.
   checked invariants, and a trace wrapper. `tlc` clean on the stated
   config. Python is the executable artifact.
 - **Arm R (raw).** Produce `impl.py`. No formal methods required.
+- **Arm P (pbt).** Produce `impl.py` and a stateful property-based test
+  suite: one or more Hypothesis `RuleBasedStateMachine`s that drive
+  adversarial schedules, interleavings, and crash/recovery through the
+  harness and assert P1–P8 after every step. `python3 -m pytest` clean on
+  that suite and the public tests. Python is the executable artifact;
+  `impl.py` stays standard-library only and Hypothesis is used by the tests
+  alone. Hypothesis comes from the pinned devShell (`flake.nix`).
+
+Arm P is a follow-up added after rounds 1–2: the active control proposed in
+the design review (an explicit state machine with adversarial tests in
+Python, without formal tools). It uses the same bundle, model, tool set,
+caps, isolation, and gate as the other arms, and its runs are reported
+beside the 18 scored runs rather than inside the 3×3 design.
 
 Fixed design: 3 approaches × 3 replicates = 9 scored runs, preceded by 3
 pilots (one per arm, excluded). Randomized order per replicate;

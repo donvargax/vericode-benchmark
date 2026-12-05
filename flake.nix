@@ -14,6 +14,7 @@
         packages = with pkgs; [
           python312
           python312Packages.pytest
+          python312Packages.hypothesis
           lean4
           jdk21
           tlaplusJdk21
