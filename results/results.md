@@ -16,6 +16,7 @@ cap or errored: every agent run finished on its own with exit 0. Gate: the 8 hid
 | R (raw) | 1 | no score (gate scorer hit its 600 s limit) | n/a | 17.0 | 158,637 | 17,854 | 74,312 | 4,586,752 | pass (8 public tests only; no agent tests) |
 | R (raw) | 2 | 5 | C3, T1, T3 | 24.8 | 237,796 | 33,687 | 124,147 | 11,897,344 | pass (8 public tests only; no agent tests) |
 | R (raw) | 3 | 5 | C3, T1, T3 | 22.1 | 168,482 | 21,038 | 91,294 | 5,738,240 | pass (8 public tests only; no agent tests) |
+
 Tokens are summed from OpenCode's `step_finish` events: input, output, reasoning
 (thinking tokens, counted on the output side), and cached (read plus write). "Own tests"
 is the agent's final workspace, run once on a temporary copy inside the arm image with no
