@@ -64,13 +64,17 @@ def build_parser() -> argparse.ArgumentParser:
     launch.add_argument(
         "--login-file",
         type=Path,
-        default=None,
-        help="host path of the opencode login file to mount read-write",
+        action="append",
+        default=[],
+        help="host path of an opencode login file to mount read-write; repeat "
+        "with one --login-dest each, in order",
     )
     launch.add_argument(
         "--login-dest",
-        default=launch_module.DEFAULT_LOGIN_DEST,
-        help="container path the login file is mounted at",
+        action="append",
+        default=[],
+        help="container path the matching login file is mounted at "
+        f"(one file defaults to {launch_module.DEFAULT_LOGIN_DEST})",
     )
     launch.add_argument(
         "--opencode",
@@ -164,9 +168,12 @@ def _dispatch(args) -> int:
         argv = _split_remainder(args.argv)
         if args.opencode:
             argv = launch_module.opencode_argv(args.opencode, args.model)
+        dests = args.login_dest or [launch_module.DEFAULT_LOGIN_DEST]
+        if len(dests) != len(args.login_file):
+            raise run_module.RunError("give one --login-dest per --login-file")
         mounts = ()
-        if args.login_file:
-            mounts = launch_module.login_mounts(paths.home, args.login_file, args.login_dest)
+        for host_file, dest in zip(args.login_file, dests):
+            mounts += launch_module.login_mounts(paths.home, host_file, dest)
         result = run_module.launch_run(
             paths, _spec(args), argv, wall_cap_s=args.wall_cap, extra_mounts=mounts
         )

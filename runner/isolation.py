@@ -167,6 +167,8 @@ def docker_argv(
     if spec.proxy:
         for name in ("HTTPS_PROXY", "https_proxy", "HTTP_PROXY", "http_proxy"):
             env[name] = spec.proxy
+        for name in ("NO_PROXY", "no_proxy"):
+            env[name] = "127.0.0.1,localhost"
     if environment:
         env.update(environment)
     for key, value in env.items():

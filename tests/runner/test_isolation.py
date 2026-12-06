@@ -125,6 +125,7 @@ def test_proxy_network_sets_proxy_environment(tmp_path):
     env = [argv[i + 1] for i, part in enumerate(argv) if part == "-e"]
     assert "HTTPS_PROXY=http://tessera-proxy:8888" in env
     assert "https_proxy=http://tessera-proxy:8888" in env
+    assert "NO_PROXY=127.0.0.1,localhost" in env
 
 
 def test_default_has_no_proxy_environment(tmp_path):
