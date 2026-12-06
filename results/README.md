@@ -2,7 +2,7 @@
 
 Model: `opencode-go/deepseek-v4.1-flash` through `opencode run`. One run at a time,
 150 minute wall cap. Runs live outside the repo, in
-`/home/yorch/.local/share/tessera/runs/<arm>-<rep>/`.
+`~/.local/share/tessera/runs/<arm>-<rep>/`.
 
 Files here: `prompt-arm-p.md`, `prompt-arm-r.md` (bundle/TASK.md plus the arm's
 section of PLAN.md section 7), `score.py` (scorer driver).
@@ -23,7 +23,7 @@ docker network connect bridge tessera-proxy
 ## One run
 
 ```bash
-R=/home/yorch/.local/share/tessera/runs; A="--run-root $R --arm pbt --rep 1"   # arm: pbt or raw
+R=~/.local/share/tessera/runs; A="--run-root $R --arm pbt --rep 1"   # arm: pbt or raw
 python3 -m runner prepare $A --home-file results/prompt-arm-p.md:prompt.md \
     --home-file ~/.cache/opencode/models.json:.cache/opencode/models.json
 python3 -m runner probe $A --phase pre
