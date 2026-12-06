@@ -51,6 +51,65 @@ properties either did not model the failing schedules (C3, T1, T3, and C1 in two
 asserted something weaker than the gate. The raw runs wrote no tests of their own; only
 the 8 public tests ran, and they pass.
 
+## Why the agents' tests missed the bugs
+
+I took pbt-3 (fails C3, T1, T3) and pbt-6 (fails only T1), copied each frozen workspace
+to a scratch directory, and ran the gate's own conversations for C3, T1 and T3 (same
+cells, one slot, fair driver with window 8, seed `None`, budget 2000, so the same
+schedule the gate runs) through the run's own checks: pbt-3's `CheckingDriver` plus its
+final-state assertions, and pbt-6's per-event snapshot checks plus `_check_final`. No
+assertion was changed. The run folders were not touched.
+
+| Run | Tape | Agent's own checks on the tape's exact schedule | What the gate saw | Cause |
+|-----|------|-------------------------------------------------|-------------------|-------|
+| pbt-3 | C3 | pass | "prepared barrier before the decision" fails: T2's `attempt_read` emits no `read` event, so no blocked read is ever in the trace | B |
+| pbt-3 | T1 | pass | trigger absent: C's failed `acquire` is followed by more `acquire` calls, never a `park`; the tape is vacuous | B |
+| pbt-3 | T3 | pass | trigger absent: R's `attempt_read` emits no `read` event, so "read and barrier park before the decision" never happens | B |
+| pbt-6 | T1 | pass | same as pbt-3 T1: C retries `acquire` in a loop and never parks | B |
+| pbt-6 | C3, T3 | pass | the gate passes these too | none |
+
+A (under-explored) is ruled out for every failing cell: the agent's checks pass on the
+gate's exact schedule. The gate's reports for these runs list no monitor violation on any
+of the three tapes. They fail on the fixture expectations (trace shape), not on P1 to P8.
+So the bugs are not safety bugs the agents' properties could have missed with more
+examples. They are behaviours the properties never required.
+
+What each missing requirement is:
+
+- **P3, blocked `attempt_read` (pbt-3 C3 and T3).** pbt-3's `attempt_read`
+  (`impl.py:128`) computes visibility and returns `None` when blocked, with no `read`
+  event. The agent's check fires only on events that exist: `if action == "read" ...
+  assert _blocked(...) or _visible(...) is None`, so a missing event passes. Its P3 test
+  asserts `scene.marks["attempt"] in (None, "new")`, which any answer satisfies. The
+  gate's expectation is "T2's attempted read yields no value until T1's durable
+  decision", read from a `read` event before the decision (C3) and a `read` plus a
+  `prepared-barrier` park before it (T3). pbt-6's `attempt_read` yields `Read` or
+  `ReadOk`, so it passes both. TASK.md does not say `attempt_read` must emit an event,
+  so this is partly an under-specified interface that the tape pins down. The property
+  that is missing is P3 as "the blocking is visible in the trace", not "no wrong value
+  returned".
+- **P5, park after a failed acquire (both runs, T1).** The agents' P5 is bounded
+  resolution plus no park while holding a slot. Spinning on `acquire` satisfies both: it
+  resolves within the bound and never parks. pbt-3 goes further and asserts the opposite
+  of the tape: `P5: resolution-requested txn is parked` fails if a resolution-requested,
+  undecided txn is parked (`property_support.py`, `check_all`), while the gate's T1
+  expects the resolution-requested contender C to fail its acquire and then park without
+  a slot. The public P5 test checks only `park_while_holding`. Nothing in P1 to P8 or
+  TASK.md requires the park, so the missing piece is the plan's slot discipline (PLAN.md
+  section 1.7 trap 1, "never wait while holding a slot") read as "park instead of
+  spinning".
+
+Bonus: I ran each suite unmodified except for the limits, with `max_examples=2000` and
+longer sequences (`stateful_step_count=40`). pbt-3's stateful test uses Hypothesis's
+default settings, not the module's `SETTINGS`, so I set it explicitly too. Both passed
+(pbt-3: 7 tests in 99 s; pbt-6: 4 tests in 25 s), finding nothing. More search does not
+help when the properties cannot fail on these implementations.
+
+**Verdict: B. The agents' properties were satisfied by the code, and they asserted the
+agents' own reading (an `attempt_read` with no event; spin instead of park), so more
+examples would not have found these failures.** Caveat: this covers the three tapes on
+two runs; C3 and T3 for pbt-3 also rest on TASK.md not requiring the `read` event.
+
 ## What differs from upstream's setup
 
 - **Harness:** OpenCode 2.2.1 (`opencode run --format json`) instead of omp. Different
