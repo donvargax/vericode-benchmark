@@ -246,3 +246,34 @@ def test_parse_session_file_reports_one_file(tmp_path):
     assert report.tokens == 175
     assert report.context_tokens == 175
     assert report.context_snapshots == 1
+
+
+def test_opencode_events_are_accounted(tmp_path):
+    import json as _json
+    from runner import session
+
+    sessions = tmp_path / "sessions"
+    sessions.mkdir()
+    events = [
+        {"type": "step_start", "timestamp": 1796520001561, "sessionID": "ses_1", "part": {"id": "p0"}},
+        {"type": "tool_use", "timestamp": 1796520002176, "sessionID": "ses_1", "part": {"id": "p1"}},
+        {"type": "step_finish", "timestamp": 1796520002183, "sessionID": "ses_1",
+         "part": {"id": "p2", "cost": 0,
+                  "tokens": {"input": 100, "output": 10, "reasoning": 5,
+                             "cache": {"read": 50, "write": 0}}}},
+        {"type": "step_finish", "timestamp": 1796520004000, "sessionID": "ses_1",
+         "part": {"id": "p3", "tokens": {"input": 200, "output": 20, "reasoning": 0,
+                                         "cache": {"read": 150, "write": 0}}}},
+        {"type": "step_finish", "timestamp": 1796520004000, "sessionID": "ses_1",
+         "part": {"id": "p3", "tokens": {"input": 200, "output": 20, "reasoning": 0,
+                                         "cache": {"read": 150, "write": 0}}}},
+    ]
+    (sessions / "events.jsonl").write_text("\n".join(_json.dumps(e) for e in events) + "\n")
+    accounting = session.account(sessions)
+    assert accounting.requests == 2
+    assert accounting.tools == 1
+    assert accounting.duplicates == 1
+    assert accounting.request_tokens == 100 + 15 + 50 + 200 + 20 + 150
+    assert accounting.components_ok and accounting.reconciled
+    assert accounting.first_record_ts.endswith("Z")
+    assert accounting.cost_usd == 0

@@ -15,7 +15,44 @@ from pathlib import Path
 
 from . import isolation
 
-__all__ = ["LaunchSpec", "LaunchResult", "launch", "utcnow"]
+__all__ = [
+    "DEFAULT_LOGIN_DEST",
+    "DEFAULT_MODEL",
+    "LaunchSpec",
+    "LaunchResult",
+    "launch",
+    "login_mounts",
+    "opencode_argv",
+    "utcnow",
+]
+
+DEFAULT_MODEL = "opencode-go/deepseek-v4.1-flash"
+DEFAULT_LOGIN_DEST = "/home/arm/.local/share/opencode/auth.json"
+EVENTS_PATH = "/sessions/events.jsonl"
+
+
+def opencode_argv(prompt_file: str, model: str = DEFAULT_MODEL) -> list[str]:
+    """Headless opencode on a prompt file; JSON events go to the session dir."""
+    script = (
+        f'opencode run --standalone --format json -m "$1" "$(cat "$2")" '
+        f"> {EVENTS_PATH} 2> /sessions/opencode.stderr"
+    )
+    return ["sh", "-c", script, "opencode", model, prompt_file]
+
+
+def login_mounts(
+    home: Path, host_file: Path, dest: str = DEFAULT_LOGIN_DEST
+) -> tuple[tuple[Path, str, str], ...]:
+    """Mount one login file read-write; make its parent folder in the run home."""
+    host_file = Path(host_file)
+    if not host_file.is_file():
+        raise FileNotFoundError(f"login file {host_file} is not a file")
+    prefix = "/home/arm/"
+    if not dest.startswith(prefix):
+        raise ValueError(f"login destination must be below {prefix}: {dest!r}")
+    parent = (Path(home) / dest[len(prefix):]).parent
+    parent.mkdir(parents=True, exist_ok=True)
+    return ((host_file, dest, "rw"),)
 
 
 def utcnow() -> str:
@@ -32,6 +69,7 @@ class LaunchSpec:
     argv: list[str]
     spec: isolation.IsolationSpec
     timeout_s: float = 900.0
+    extra_mounts: tuple[tuple[Path, str, str], ...] = ()
 
 
 @dataclass
@@ -73,6 +111,7 @@ def launch(spec: LaunchSpec) -> LaunchResult:
         spec.sessions,
         spec.home,
         spec.argv,
+        extra_mounts=spec.extra_mounts,
     )
     start_utc = ""
     end_utc = ""
@@ -91,6 +130,7 @@ def launch(spec: LaunchSpec) -> LaunchResult:
                 spec.home,
                 spec.argv,
                 timeout_s=spec.timeout_s,
+                extra_mounts=spec.extra_mounts,
                 stdout=stdout,
                 stderr=stderr,
             )

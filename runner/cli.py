@@ -8,6 +8,7 @@ Exit codes: 0 completed, 2 refused (bundle, isolation, or run layout),
 from __future__ import annotations
 
 import argparse
+import importlib
 import json
 import sys
 from pathlib import Path
@@ -15,6 +16,7 @@ from pathlib import Path
 from . import bundle as bundle_module
 from . import freeze as freeze_module
 from . import isolation
+launch_module = importlib.import_module("runner.launch")
 from . import run as run_module
 from .score import ScoreRefused, run_scorer
 
@@ -38,6 +40,13 @@ def build_parser() -> argparse.ArgumentParser:
     _add_run_arguments(prepare)
     prepare.add_argument("--source", type=Path, default=DEFAULT_SOURCE)
     prepare.add_argument("--recorded", type=Path, default=DEFAULT_RECORDED)
+    prepare.add_argument(
+        "--home-file",
+        action="append",
+        default=[],
+        metavar="SRC[:DEST]",
+        help="seed a file into /home/arm (DEST defaults to the source basename)",
+    )
 
     probe = sub.add_parser("probe", help="run the answer-isolation probe")
     _add_run_arguments(probe)
@@ -50,6 +59,27 @@ def build_parser() -> argparse.ArgumentParser:
     _add_run_arguments(launch)
     launch.add_argument("--image", default=isolation.DEFAULT_IMAGE)
     launch.add_argument("--wall-cap", type=float, default=900.0)
+    launch.add_argument("--network", default="none", help="docker network for the arm")
+    launch.add_argument("--proxy", default=None, help="HTTPS proxy URL inside that network")
+    launch.add_argument(
+        "--login-file",
+        type=Path,
+        default=None,
+        help="host path of the opencode login file to mount read-write",
+    )
+    launch.add_argument(
+        "--login-dest",
+        default=launch_module.DEFAULT_LOGIN_DEST,
+        help="container path the login file is mounted at",
+    )
+    launch.add_argument(
+        "--opencode",
+        metavar="PROMPT_FILE",
+        default=None,
+        help="run opencode headless on the prompt file (a path inside /home/arm) "
+        "instead of the given argv",
+    )
+    launch.add_argument("--model", default=launch_module.DEFAULT_MODEL)
     launch.add_argument("argv", nargs=argparse.REMAINDER)
 
     collect = sub.add_parser("collect", help="account the session JSONL files")
@@ -99,7 +129,12 @@ def _paths(args) -> run_module.RunPaths:
 
 
 def _spec(args) -> isolation.IsolationSpec:
-    return isolation.select(getattr(args, "mechanism", "auto"), args.image)
+    return isolation.select(
+        getattr(args, "mechanism", "auto"),
+        args.image,
+        network=getattr(args, "network", "none"),
+        proxy=getattr(args, "proxy", None),
+    )
 
 
 def _dispatch(args) -> int:
@@ -107,7 +142,9 @@ def _dispatch(args) -> int:
     if command == "prepare":
         paths = run_module.run_paths(args.run_root, args.arm, args.rep)
         if not paths.run_json.exists():
-            paths = run_module.new_run(args.run_root, args.arm, args.rep)
+            paths = run_module.new_run(
+                args.run_root, args.arm, args.rep, home_files=args.home_file
+            )
         stamp = run_module.prepare_run(paths, args.source, args.recorded)
         print(json.dumps(stamp.to_dict(), sort_keys=True))
         return 0
@@ -124,8 +161,14 @@ def _dispatch(args) -> int:
         return 0
     if command == "launch":
         paths = _paths(args)
+        argv = _split_remainder(args.argv)
+        if args.opencode:
+            argv = launch_module.opencode_argv(args.opencode, args.model)
+        mounts = ()
+        if args.login_file:
+            mounts = launch_module.login_mounts(paths.home, args.login_file, args.login_dest)
         result = run_module.launch_run(
-            paths, _spec(args), _split_remainder(args.argv), wall_cap_s=args.wall_cap
+            paths, _spec(args), argv, wall_cap_s=args.wall_cap, extra_mounts=mounts
         )
         print(json.dumps(result, sort_keys=True))
         return 0

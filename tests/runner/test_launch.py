@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 import subprocess
 
+import pytest
+
 from conftest import STUB_ARM
 from runner import isolation
 from runner import run as run_module
@@ -69,3 +71,25 @@ def test_timeout_records_wall_clock(tmp_path, docker_ready):
         check=False,
     )
     assert listing.stdout.strip() == ""
+
+
+def test_opencode_argv_and_login_mount(tmp_path):
+    import importlib
+
+    launch_module = importlib.import_module("runner.launch")
+
+    argv = launch_module.opencode_argv("/home/arm/prompt.md")
+    assert argv[:2] == ["sh", "-c"]
+    assert "opencode run" in argv[2] and "--format json" in argv[2]
+    assert argv[-2:] == ["opencode-go/deepseek-v4.1-flash", "/home/arm/prompt.md"]
+    assert "-free" not in argv[-2]
+
+    login = tmp_path / "login.json"
+    login.write_text("{}")
+    home = tmp_path / "home"
+    home.mkdir()
+    mounts = launch_module.login_mounts(home, login, "/home/arm/.local/share/opencode/login.json")
+    assert mounts == ((login, "/home/arm/.local/share/opencode/login.json", "rw"),)
+    assert (home / ".local/share/opencode").is_dir()
+    with pytest.raises(ValueError):
+        launch_module.login_mounts(home, login, "/etc/login.json")

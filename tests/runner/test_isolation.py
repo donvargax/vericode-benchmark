@@ -112,3 +112,23 @@ def test_probe_positive_control_sees_a_synthetic_mount(tmp_path, docker_ready):
     assert mounted and mounted[0]["exists"] is True
     assert mounted[0]["readable"] is True
     assert mounted[0]["entry"] == "answer.txt"
+
+
+def test_proxy_network_sets_proxy_environment(tmp_path):
+    workspace, sessions, home = _dirs(tmp_path)
+    spec = isolation.IsolationSpec(
+        mechanism="docker", image="tessera-arm:pbt", uid=1000, gid=1000,
+        network="tessera-arm", proxy="http://tessera-proxy:8888",
+    )
+    argv = isolation.docker_argv(spec, "p-0", workspace, sessions, home, ["true"])
+    assert argv[argv.index("--network") + 1] == "tessera-arm"
+    env = [argv[i + 1] for i, part in enumerate(argv) if part == "-e"]
+    assert "HTTPS_PROXY=http://tessera-proxy:8888" in env
+    assert "https_proxy=http://tessera-proxy:8888" in env
+
+
+def test_default_has_no_proxy_environment(tmp_path):
+    workspace, sessions, home = _dirs(tmp_path)
+    spec = isolation.IsolationSpec(mechanism="docker", image="x", uid=1, gid=1)
+    argv = isolation.docker_argv(spec, "p-0", workspace, sessions, home, ["true"])
+    assert not any(part.lower().startswith(("https_proxy=", "http_proxy=")) for part in argv)

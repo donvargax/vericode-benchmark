@@ -345,6 +345,7 @@ def launch_run(
     spec: isolation.IsolationSpec,
     argv: list[str] | tuple[str, ...],
     wall_cap_s: float = 900.0,
+    extra_mounts: tuple[tuple[Path, str, str], ...] = (),
 ) -> dict:
     """Launch the arm and record its clock; a nonzero exit is still a record."""
 
@@ -355,7 +356,12 @@ def launch_run(
             command=[str(part) for part in argv],
             isolation={
                 **spec.to_dict(),
-                "reason": "docker --network none; no host repository mounted",
+                "reason": (
+                    "docker --network none; no host repository mounted"
+                    if spec.network == "none"
+                    else f"docker network {spec.network} via proxy {spec.proxy}; "
+                    "no host repository mounted"
+                ),
                 "docker_available": isolation.docker_available(spec.image),
             },
             status="launched",
@@ -370,6 +376,7 @@ def launch_run(
                 argv=[str(part) for part in argv],
                 spec=spec,
                 timeout_s=wall_cap_s,
+                extra_mounts=tuple(extra_mounts),
             )
         )
         state = _read_state(paths)

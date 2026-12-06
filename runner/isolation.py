@@ -61,6 +61,8 @@ class IsolationSpec:
     image: str = DEFAULT_IMAGE
     uid: int = field(default_factory=os.getuid)
     gid: int = field(default_factory=os.getgid)
+    network: str = "none"
+    proxy: str | None = None
 
     def to_dict(self) -> dict:
         return {
@@ -68,6 +70,8 @@ class IsolationSpec:
             "image": self.image,
             "uid": self.uid,
             "gid": self.gid,
+            "network": self.network,
+            "proxy": self.proxy,
         }
 
 
@@ -96,7 +100,12 @@ def docker_available(image: str = DEFAULT_IMAGE, timeout: float = 10.0) -> bool:
         return False
 
 
-def select(requested: str = "auto", image: str = DEFAULT_IMAGE) -> IsolationSpec:
+def select(
+    requested: str = "auto",
+    image: str = DEFAULT_IMAGE,
+    network: str = "none",
+    proxy: str | None = None,
+) -> IsolationSpec:
     """Choose the sandbox, or refuse when it is not usable."""
     if requested not in ("auto", "docker", *SUPPORTED_MECHANISMS):
         raise IsolationUnavailable(
@@ -105,7 +114,9 @@ def select(requested: str = "auto", image: str = DEFAULT_IMAGE) -> IsolationSpec
         )
     try:
         if docker_available(image):
-            return IsolationSpec(mechanism="docker", image=image)
+            return IsolationSpec(
+                mechanism="docker", image=image, network=network, proxy=proxy
+            )
         info = _docker(["docker", "info"], 10.0)
         daemon = "available" if info.returncode == 0 else "unavailable"
     except (OSError, subprocess.SubprocessError) as exc:
@@ -137,7 +148,7 @@ def docker_argv(
         "--name",
         f"tessera-{run_id}",
         "--network",
-        "none",
+        spec.network,
         "--read-only",
         "--tmpfs",
         "/tmp:rw,size=256m",
@@ -153,6 +164,9 @@ def docker_argv(
     command.extend(["-w", workdir, "--user", f"{spec.uid}:{spec.gid}"])
     env = dict(_ENVIRONMENT)
     env["TESSERA_RUN_ID"] = run_id
+    if spec.proxy:
+        for name in ("HTTPS_PROXY", "https_proxy", "HTTP_PROXY", "http_proxy"):
+            env[name] = spec.proxy
     if environment:
         env.update(environment)
     for key, value in env.items():

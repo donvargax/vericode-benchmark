@@ -11,7 +11,7 @@ from __future__ import annotations
 import json
 import math
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 __all__ = [
@@ -394,6 +394,55 @@ def _apply_messages(
             ) + usage.cost_total
 
 
+def _opencode_message(record: dict) -> dict | None:
+    """Turn one opencode ``step_finish`` event into an assistant message record.
+
+    opencode (``run --format json``) writes one JSON event per line; the
+    ``step_finish`` part carries that request's tokens and cost.  Reasoning
+    tokens are counted as output-side tokens in the total.
+    """
+    part = record.get("part")
+    if not isinstance(part, dict):
+        return None
+    tokens = part.get("tokens")
+    usage = None
+    if isinstance(tokens, dict):
+        cache = tokens.get("cache") if isinstance(tokens.get("cache"), dict) else {}
+        counts = {
+            "input": tokens.get("input"),
+            "output": tokens.get("output"),
+            "reasoning": tokens.get("reasoning", 0),
+            "cacheRead": cache.get("read"),
+            "cacheWrite": cache.get("write"),
+        }
+        if all(_nonneg_int(value) for value in counts.values()):
+            total = sum(counts.values())
+            usage = {
+                "input": counts["input"],
+                "output": counts["output"] + counts["reasoning"],
+                "cacheRead": counts["cacheRead"],
+                "cacheWrite": counts["cacheWrite"],
+                "totalTokens": total,
+            }
+            if _nonneg_number(part.get("cost")):
+                usage["cost"] = {"total": part["cost"]}
+    message = {"role": "assistant"}
+    if usage is not None:
+        message["usage"] = usage
+    return {"type": "message", "id": part.get("id"), "message": message}
+
+
+def _opencode_timestamp(record: dict) -> None:
+    """Give an opencode event (epoch milliseconds) an ISO timestamp in place."""
+    stamp = record.get("timestamp")
+    if isinstance(stamp, (int, float)) and not isinstance(stamp, bool) and stamp > 0:
+        record["timestamp"] = (
+            datetime.fromtimestamp(stamp / 1000, tz=timezone.utc)
+            .isoformat()
+            .replace("+00:00", "Z")
+        )
+
+
 def _parse_file(
     path: Path,
     root: Path,
@@ -418,9 +467,29 @@ def _parse_file(
     messages: list[dict] = []
     auxiliary: list[dict] = []
     for record in records:
+        _opencode_timestamp(record)
         _note_timestamp(report, record)
         kind = record.get("type")
-        if kind == "message":
+        if kind == "step_finish" or kind == "step-finish":
+            sid = record.get("sessionID")
+            if session_id is None and isinstance(sid, str):
+                session_id = report.session_id = sid
+                key_prefix = sid
+            converted = _opencode_message(record)
+            if converted is None:
+                report.malformed += 1
+                continue
+            record_id = converted.get("id")
+            if isinstance(record_id, str):
+                key = (key_prefix, record_id)
+                if key in seen:
+                    report.duplicates += 1
+                    continue
+                seen.add(key)
+            messages.append(converted)
+        elif kind == "tool_use":
+            report.tool_calls += 1
+        elif kind == "message":
             record_id = record.get("id")
             if isinstance(record_id, str):
                 key = (key_prefix, record_id)
