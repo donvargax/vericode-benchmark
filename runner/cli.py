@@ -168,7 +168,9 @@ def _dispatch(args) -> int:
         argv = _split_remainder(args.argv)
         if args.opencode:
             argv = launch_module.opencode_argv(args.opencode, args.model)
-        dests = args.login_dest or [launch_module.DEFAULT_LOGIN_DEST]
+        dests = args.login_dest or [launch_module.DEFAULT_LOGIN_DEST] * min(
+            len(args.login_file), 1
+        )
         if len(dests) != len(args.login_file):
             raise run_module.RunError("give one --login-dest per --login-file")
         mounts = ()
