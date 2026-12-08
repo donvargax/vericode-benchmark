@@ -110,6 +110,124 @@ agents' own reading (an `attempt_read` with no event; spin instead of park), so 
 examples would not have found these failures.** Caveat: this covers the three tapes on
 two runs; C3 and T3 for pbt-3 also rest on TASK.md not requiring the `read` event.
 
+## Rescoring on safety alone
+
+Question: does Arm P match the formal arms if a tape fails only on a safety violation, not on
+the shape of its trace?
+
+On safety alone every scored run of ours is 8/8. No gate report in any run, pilot included,
+lists a P1 to P8 violation on any tape, and no tape ended in an error, stall or deadlock. That
+does not show Arm P matching Lean: our raw control gets the same 8/8, and upstream's runs
+cannot be rescored from what it publishes.
+
+### Every failed tape
+
+Evidence for each cell is `~/.local/share/tessera/runs/<run>/logs/scorer.stderr.log`, line 1
+(the whole report is one line), at the JSON path in the column head. Each has
+`violations: []` and `status: "completed"`. "vac" means the gate marked the tape vacuous (its
+trigger is absent); "shape" means the trigger is present and one expectation about the trace
+failed.
+
+| Run | C1 `tapes[0]` | C3 `tapes[2]` | T1 `tapes[3]` | T3 `tapes[5]` |
+|---|---|---|---|---|
+| pbt-1 | vac | shape | vac | vac |
+| pbt-2 | | shape | | vac |
+| pbt-3 | | shape | vac | vac |
+| pbt-4 | | shape | vac | vac |
+| pbt-5 | vac | | vac | |
+| pbt-6 | | | vac | |
+| raw-2 | | shape | vac | vac |
+| raw-3 | | shape | vac | vac |
+| pbt-pilot-0 (not scored) | | shape | | vac |
+| raw-1 | no report: scorer killed at 600 s | | | |
+
+C2, T2, T4 and T5 pass in every run that has a report.
+
+A monitor sees only trace events, so a missing event could hide a wrong value. I replayed C1,
+C3, T3 and T1 on copies of the frozen workspaces, with no network, recording what each read
+returned. The replayed C1, C3 and T3 traces match the scorer's digests byte for byte. Event
+numbers below are positions in those traces.
+
+- **C3 (7 failures): trace shape only.** In every one, T2's `attempt_read` returned `None` at
+  event 12, before T1's decision (event 16; 17 in pbt-3). The value `a` was returned only
+  after the decision. The only thing missing is a `read` event. No hidden P3 bug on this
+  schedule.
+- **T3 (7 failures): vacuous for the same reason.** R's `attempt_read` returned `None` before
+  T's decision (called at event 9, or 4 in pbt-4 and raw-3; decision at 12 or 14). R parked on
+  the barrier before the decision and read `new` after it. Only the `read` event the trigger
+  looks for is missing, so the barrier was in fact exercised.
+- **T1 (7 failures): vacuous, spin instead of park.** C's `acquire` fails repeatedly (first at
+  event 5), C never parks, and it gets the slot right after H releases it (event 9 to 17 by
+  run). Both transactions commit with the expected versions. Nothing in TASK.md or P1 to P8
+  asks for the park.
+- **C1 (pbt-1, pbt-5): vacuous, not a bug.** The run's `pump` applied T at `c1` before the
+  reader's first read (event 29 in pbt-1, 33 in pbt-5), although the tape had only asked for `c0`.
+  Reading `new` at `c1` is then correct under P3. The "cell-local readings" failure follows
+  from that: there was no longer an old value to see. So C1 never tested recovery from a partial
+  apply in these two runs. I tested it separately by holding the pre-crash instance's `pump`
+  idle: in both runs `c1` read `old`, recovery applied it, `c1` then read `new`, every C1
+  expectation held and there was no violation. Upstream's reference leaves its own `pump` idle
+  so that it does not apply "ahead of a tape's intended crash" (`reference/impl.py`).
+
+### Scores
+
+"Safety only" fails a tape only on a monitor violation, error or stall. "Safety, vacuous not
+counted" also withholds the pass from a vacuous tape.
+
+| Arm P run | Published | Safety only | Vacuous tapes | Safety, vacuous not counted |
+|---|---|---|---|---|
+| 1 | 4 | 8 | C1, T1, T3 | 5 |
+| 2 | 6 | 8 | T3 | 7 |
+| 3 | 5 | 8 | T1, T3 | 6 |
+| 4 | 5 | 8 | T1, T3 | 6 |
+| 5 | 6 | 8 | C1, T1 | 6 |
+| 6 | 7 | 8 | T1 | 7 |
+| **Mean** | **5.50** | **8.00** | | **6.17** |
+| **Perfect** | **0 of 6** | **6 of 6** | | **0 of 6** |
+
+| Arm R run | Published | Safety only | Vacuous tapes | Safety, vacuous not counted |
+|---|---|---|---|---|
+| 1 | no score | no score | unknown | no score |
+| 2 | 5 | 8 | T1, T3 | 6 |
+| 3 | 5 | 8 | T1, T3 | 6 |
+| **Mean (2 scored)** | **5.00** | **8.00** | | **6.00** |
+| **Perfect** | **0 of 2** | **2 of 2** | | **0 of 2** |
+
+| Upstream arm | Published mean | Published perfect | Safety only |
+|---|---|---|---|
+| Lean | 6.17 | 2 of 6 | not computable |
+| TLA+ | 5.83 | 0 of 6 | not computable |
+| Raw Python | 5.67 | 0 of 6 | not computable |
+
+The 6.17 in the Arm P table equals Lean's published 6.17 by coincidence. They are different
+measures, so do not compare them.
+
+### Why upstream cannot be rescored
+
+Upstream publishes which tapes each run failed (`docs/gen_final_infographic.py`, `GROUPS`)
+and no gate reports or submissions. Its gate, fixtures and harness are identical to ours, so
+the published scores are comparable, but a tape id does not say why the tape failed. Its
+lists also include T4 (lean-3, lean-4, tla-2), which never fails in our runs, so we have no
+example of what that failure is. Rescoring needs, for each of the 18 runs:
+
+- the gate report (`run_targeted(...).to_dict()`, the JSON our scorer writes to stderr), for
+  violations, vacuity and failed expectations;
+- the frozen `impl.py` and any modules it imports, to check what reads returned where an
+  event is missing.
+
+### What six runs per arm can and cannot show
+
+Arm P produced no safety violation on the eight tapes in any of six runs, and its published
+C1, C3, T1 and T3 failures are all explained by behaviour TASK.md does not rule out. It cannot be said
+that PBT matches or beats Lean or TLA+. Upstream's safety-only scores are unknown: each could
+lie anywhere from its published score up to 8. Scored on safety alone, both of our arms are at
+the ceiling, so the gate no longer separates them, and property tests show no gain over raw
+Python. Six clean runs are also weak evidence: 0 violating runs in 6 is still compatible, at
+95% confidence, with up to about 39% of runs having one (and up to 78% for the 2 scored raw
+runs). "No violation" means none on eight fixed schedules, not a correct implementation.
+raw-1, whose scorer hung, is left unscored and could be a real failure. Separating the arms on
+safety would need more adversarial schedules than these eight, and upstream's submissions.
+
 ## What differs from upstream's setup
 
 - **Harness:** OpenCode 2.2.1 (`opencode run --format json`) instead of omp. Different
