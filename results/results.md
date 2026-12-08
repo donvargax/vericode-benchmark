@@ -43,7 +43,7 @@ killed at its 600 s limit (`gate.json` has `timed_out: true`, exit -9), so its i
 or is far too slow on at least one tape. It is recorded as it is and was not rerun. I did
 not diagnose which tape.
 
-## Did the agents' own property tests catch the bugs the gate catches?
+## Did the agents' own property tests fail where the gate failed?
 
 No. In all six Arm P runs the agent's own Hypothesis suite passed on the final workspace
 (11 to 18 tests) while the gate failed 1 to 4 tapes on the same code. So the agent's
@@ -51,7 +51,13 @@ properties either did not model the failing schedules (C3, T1, T3, and C1 in two
 asserted something weaker than the gate. The raw runs wrote no tests of their own; only
 the 8 public tests ran, and they pass.
 
-## Why the agents' tests missed the bugs
+These failures are trace-shape or trigger failures, with no P1 to P8 violation. In C1 the
+`pump` applied `c1` early. In C3 and T3 a `read` event is missing, while the read itself
+correctly returned `None`. In T1 the code spins on `acquire` instead of parking, which goes
+against a progress or efficiency expectation the spec does not state. See "Rescoring on
+safety alone" below.
+
+## Why the agents' tests passed where the gate failed
 
 I took pbt-3 (fails C3, T1, T3) and pbt-6 (fails only T1), copied each frozen workspace
 to a scratch directory, and ran the gate's own conversations for C3, T1 and T3 (same
@@ -71,8 +77,8 @@ assertion was changed. The run folders were not touched.
 A (under-explored) is ruled out for every failing cell: the agent's checks pass on the
 gate's exact schedule. The gate's reports for these runs list no monitor violation on any
 of the three tapes. They fail on the fixture expectations (trace shape), not on P1 to P8.
-So the bugs are not safety bugs the agents' properties could have missed with more
-examples. They are behaviours the properties never required.
+So these are not safety violations that the agents' properties could have found with more
+examples. The gate expects behaviours the properties never required.
 
 What each missing requirement is:
 
@@ -97,7 +103,7 @@ What each missing requirement is:
   a slot. The public P5 test checks only `park_while_holding`. Nothing in P1 to P8 or
   TASK.md requires the park, so the missing piece is the plan's slot discipline (PLAN.md
   section 1.7 trap 1, "never wait while holding a slot") read as "park instead of
-  spinning".
+  spinning". That is a progress or efficiency expectation the spec does not state.
 
 Bonus: I ran each suite unmodified except for the limits, with `max_examples=2000` and
 longer sequences (`stateful_step_count=40`). pbt-3's stateful test uses Hypothesis's
@@ -226,7 +232,9 @@ Python. Six clean runs are also weak evidence: 0 violating runs in 6 is still co
 95% confidence, with up to about 39% of runs having one (and up to 78% for the 2 scored raw
 runs). "No violation" means none on eight fixed schedules, not a correct implementation.
 raw-1, whose scorer hung, is left unscored and could be a real failure. Separating the arms on
-safety would need more adversarial schedules than these eight, and upstream's submissions.
+safety would need more adversarial schedules than these eight, and upstream's submissions. The
+agents' tests check what the spec states, so catching T1 would need a progress or bounded-work
+property in the spec (P5's step bound is not enough, since spinning meets it).
 
 ## What differs from upstream's setup
 
